@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# Full textbook zip is over GitHub's 100 MB file limit; the split parts are committed instead
+*Original (Full).zip
