@@ -1,0 +1,37 @@
+# title | Welcome
+[show kicker,big] Good morning everyone, and welcome to {E N E L, four seventy one|ENEL 471}, Introduction to Communication Systems and Networks.
+[show sub] This is chapter one, and it follows Professor Mohamed {/hɛlˈaʊiz/|Helaoui's} slides from the Winter 2025 offering of the course.
+[show note] My plan today is simple. By the end of this lecture, I want you to be able to look at any device that sends information, your phone, a garage door opener, a satellite, and see the same handful of blocks inside it.
+
+# source | Information source
+[show h1,h2] First block, the information source. There are two types, digital and analog, and the difference is one sentence.
+[show w1,d1; pt h1] A digital source generates a message with a finite set of possible values. Here, only four levels are allowed, and the signal must sit on one of them.
+[show e1] A keyboard is a good example. There is a limited number of keys, so there is a limited number of messages per key press. A digital camera is another one.
+[show w2,d2; pt h2] An analog source generates a message with an infinite set of possible values. Between any two levels, there is always another level.
+[show e2] A microphone is the classic example. Or a VHS recorder, if you have ever met one.
+[show ink1; pt off] Now here is a subtle one. A microphone by itself is analog. But a microphone followed by an audio encoder is a digital source, because what comes out of the encoder is bits.
+[show rule] And the whole system takes its name from the source. Digital source, digital communication system. Analog source, analog communication system. Notice that the wave travelling through the air does not decide this. The source does.
+
+# txbase | Baseband transmitter
+[show in,a0,b1,a1,b2,a2,b3,a3,out] Next, the transmitter. We start with baseband transmission, which is what we use when the channel is wired. The signal goes out in baseband, so nothing shifts it up to a high frequency.
+[hl b1; pt b1; show j1] The first block is the network and protocol layers. It does two jobs. It lets different users share the same channel, and it packages the information, like putting a letter into an envelope.
+[hl b2; pt b2; show j2] Then the modulator. It impresses the information onto a signal, within a certain bandwidth, and in a way that the receiver can suitably recover.
+[hl b3; pt b3; show j3] Finally, the amplifier and channel interface. The amplifier increases the power. The interface changes the form of the signal to suit the medium. For fiber optics, for example, it turns an electrical signal into light.
+[hl; pt off; show s1,s2] Look at how the blocks are grouped. The first two belong to the signal processing stage, and that is mostly digital hardware and software. The last one is the analog baseband stage, where you deal with real voltages and real power.
+
+# effects | Distortion, interference, noise
+[show grid,bits] Let's see what this does to a real signal. We send seven bits. One, one, zero, one, zero, zero, one.
+[show la,wa; pt la] Line {/ˈeɪ/|a} is the clean signal, exactly as we would like to transmit it. High for a one, low for a zero.
+[show lb,wb; pt lb] Line b shows distortion, caused by frequency selectivity. The sharp corners are gone. Sharp corners need high frequencies, and this channel does not pass them well.
+[show lc,wc; pt lc] Line c is interference. That ripple is information from another signal, mixed into ours.
+[show ld,wd; pt ld] And line d is noise, an unwanted random quantity added to the signal.
+[pt off; show ink1] How do you tell interference from noise? Interference has structure, because it is somebody else's signal. Noise is random, and it has no pattern that you could subtract.
+[show ink2] Now, look at line d again and ask yourself, could you still read the bits? Yes, easily. That is the big advantage of digital communication. The receiver only has to decide, one or zero. It doesn't have to reproduce the exact shape.
+
+# ex3 | Example: 4 Mbps?
+[show q,ax,cv,lx] Last part. Can we communicate at four megabits per second? Let's look at it as a curve. Capacity against signal to noise ratio, for our one megahertz channel.
+[show p30,l30] At thirty decibels, the limit is nine point nine seven. Four is below that, so yes, it's possible.
+[show p10,l10] At ten decibels, the limit is three point four six. Four is above that, so no. No system can do it reliably, no matter how well it's designed.
+[show line4,l4] Here is the four megabit line. Everything where the curve is above that line is possible in theory.
+[show pm,lm] So where do they cross? Set four equal to log base two of one plus {S over N|S/N}. Two to the four is sixteen, so {S over N|S/N} is fifteen. That is about eleven point eight decibels, and it is the minimum that this link needs.
+

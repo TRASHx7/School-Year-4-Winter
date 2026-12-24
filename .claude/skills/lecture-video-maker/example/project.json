@@ -1,0 +1,7 @@
+{
+  "title": "ENEL 471 Chapter 1 sample",
+  "output": "ENEL 471 Chapter 1 sample.mp4",
+  "voice": "am_michael",
+  "speed": 0.97,
+  "caption_replace": {"kilometer": "kilometre"}
+}
