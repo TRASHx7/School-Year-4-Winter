@@ -1,0 +1,133 @@
+# title | Welcome
+[show kicker,big] Welcome to part three of the amplitude modulation chapter. We already got rid of the useless carrier. Today, we get rid of the useless half of the spectrum.
+[show sub] The topics are single sideband, and its more relaxed cousin, vestigial sideband.
+[show note] As before, the slides are by Professor Mohamed {/hɛlˈaʊiz/|Helaoui}, and the voice is computer generated.
+
+# plan | Plan
+[show p1; pt p1] First, single sideband seen in frequency. It's one filter, and one picture.
+[show p2; pt p2] Second, the Hilbert transform. It sounds scary, and it's simply a phase shift of ninety degrees. We need it to write single sideband in time.
+[show p3; pt p3] Third, vestigial sideband, which is what you do when your filter isn't perfect. And from chapter two, you know that no filter is.
+[pt off; show ink1] There's a bit more algebra today than usual. I'll colour the two halves of the spectrum, blue and orange. If you follow the colours, the algebra takes care of itself.
+
+# why | Two copies of the same story
+[show a1,mm,mp] Start with the message spectrum. For a real signal, the left half is always a mirror image of the right half. If I give you the blue half, you can draw the orange one yourself.
+[show a2,d1,d2; pt d2] Now modulate. At {f c|f_c} we have an orange lower sideband, and a blue upper sideband. Both halves of the story, so both contain everything.
+[pt off; show ink1] So why are we sending both? It's like posting the same letter twice, and paying for two stamps.
+[show ink2] Send only one sideband. The bandwidth goes from two W to W. In the same piece of spectrum, you can now fit twice as many users.
+
+# filt | Make it with a filter
+[show a1,d1,d2] The straightforward way. Start with double sideband, and filter.
+[show h; pt h] A band pass filter that begins exactly at {f c|f_c}, and has a width of W.
+[show a2,u1,u2; pt u2] What's left is the upper sideband. We call this {U S B|USB} modulation.
+[show s1; pt s1] In a formula, it's the double sideband spectrum, multiplied by the filter.
+[show s2; pt s2] And the filter is two rectangles of width W, centred at {f c plus W over two|f_c + W/2}, and its mirror image.
+[pt off; show ink1] For the lower sideband, you put the filter on the other side of {f c|f_c}. Everything else is the same.
+
+# exa | Example: a single tone
+[show q; pause 2] Let's do the tone again. You know the double sideband version from last time. Four lines, each with a weight of {/ˈeɪ/ c /ˈeɪ/ m over four|A_c A_m/4}.
+[show a1,l1,l2] Here they are, two on each side.
+[show u; pt u] For the upper sideband, keep the outer ones. In time, that's {/ˈeɪ/ c /ˈeɪ/ m over two|A_c A_m/2}, cosine of two pi, {f c plus f m|(f_c + f_m)}, t.
+[show l; pt l] For the lower sideband, keep the inner ones. The same thing, with {f c minus f m|f_c − f_m}.
+[pt off; show ink1] Look at that. The upper sideband of a tone is just another cosine. Constant amplitude, no envelope at all. If you put this into an envelope detector, you get a constant. Nothing.
+[show ink2] The information is in the frequency. The distance to {f c|f_c} is the pitch. And that also tells you what happens when the receiver's oscillator is a bit off. Every voice changes its pitch, and people sound like ducks. Radio amateurs know this very well.
+
+# exb | Splitting the tone
+[show s1; pt s1] Now a small trick that opens the door to everything else. Expand the cosine of a sum. Cosine cosine, minus sine sine.
+[show s2; pt s2] The first piece, {/ˈeɪ/ m|A_m} cosine two pi {f m|f_m} t. That's our message.
+[show s3; pt s3] The second piece, {/ˈeɪ/ m|A_m} sine two pi {f m|f_m} t. That's the message again, but shifted by ninety degrees. We call it m hat.
+[show s4; pt s4] So the upper sideband is m times a cosine carrier, minus m hat times a sine carrier.
+[show s5; pt s5] And the lower sideband is the same, with a plus.
+[pt off; show ink1] We've shown it for one tone. But any message is a sum of tones, so if we have a box that shifts every tone by ninety degrees, this works for everything. That box has a name.
+
+# hilbert | The Hilbert transform
+[show f1; pt f1] The Hilbert transform. Its transfer function is minus j for positive frequencies, and plus j for negative frequencies.
+[show a1,m1; pt m1] The magnitude is one, everywhere. Nothing gets stronger or weaker.
+[show a2,m2; pt m2] And the phase is minus ninety degrees on the right, plus ninety on the left.
+[show e1,e2; pt e1] So a cosine becomes a sine. And a sine becomes minus cosine.
+[pt off; show f2] The impulse response is one over pi t. We saw that pair in chapter two, in the exotic part of the table.
+[show ink1] A question that I get every year. Isn't this just a delay? No. A delay of a quarter of a period is a different time for each frequency. The Hilbert transform turns every frequency by the same angle, and that's much harder to build.
+
+# halves | Two halves, two colours
+[show a0,mm,mp,f0] Now the general case, with the colours. We split M of f into {M plus|M₊}, the blue part with the positive frequencies, and {M minus|M₋}, the orange part with the negative ones.
+[show a1,u1,u2,f1; pt f1] The upper sideband takes the blue part up to {f c|f_c}, and the orange part down to minus {f c|f_c}. The outer halves.
+[show a2,l1,l2,f2; pt f2] And the lower sideband takes the inner halves. Orange at plus {f c|f_c}, and blue at minus {f c|f_c}.
+[pt off; show ink1] Our job is to find the time signal that has these spectra. And we already have a very good guess from the tone.
+
+# cancel | Adding and cancelling
+[show l1,a1,c1,c2,c3,c4; pt l1] First, m times cosine. That's double sideband, all four pieces, all positive, with a factor of one half.
+[show f1; pt f1] Now m hat times sine. The Hilbert transform multiplies the orange part by j, and the blue part by minus j.
+[show f2; pt f2] And the sine brings another factor of j over two, with different signs at plus and minus {f c|f_c}. j times j is minus one. So all the j's disappear, and only signs are left.
+[show l2,a2,d1,d2,d3,d4; pt l2] The inner pieces are positive, and the outer pieces are negative.
+[pt off; show ink1; pause 2] So look at the two pictures, one above the other. What happens if you subtract the second from the first?
+[show ink2] The inner pieces cancel, the outer pieces double. That's the upper sideband. And if you add them, the outer ones cancel, and you get the lower one.
+
+# general | The general formula
+[show f1; pt f1] So for any message. The upper sideband is {/ˈeɪ/ c over two|A_c/2}, times m cosine minus m hat sine.
+[show f2; pt f2] And the lower sideband has the plus.
+[show ink1; pt off] An easy way to remember the sign. Cosine of {/ˈeɪ/|a} plus b has a minus in it. The upper sideband is the sum frequency, so upper goes with minus. It feels backwards, and that's why it's a popular exam question.
+
+# phasing | A modulator without a sharp filter
+[show in,b1,m1,lo1] And this formula is also a recipe. On the top, the message times the cosine.
+[show h,b2,m2,lo2; pt h] On the bottom, the message goes through the Hilbert transformer, and then it's multiplied by the sine.
+[show s,out; pt s] Subtract, and the unwanted sideband cancels itself. No sharp filter needed.
+[pt off; show ink1] This diagram is my addition to the slides. It's called the phasing method, and it's popular today, because in software a good approximation of the Hilbert transform is just a few lines of code.
+
+# procon | The balance
+[show h1,p1] So what's the score? Single sideband has excellent power efficiency. No carrier, and no second sideband.
+[show p2] And the bandwidth is W, half of everything that we've seen before.
+[show h2,d1] The price. You still need a coherent receiver, as in double sideband.
+[show d2] And you need an ideal filter, with a perfectly vertical edge at {f c|f_c}. Do you remember what we said about ideal filters? Nobody can build them.
+[show ink1; pt off] For voice we get away with it. Speech has almost nothing below three hundred hertz. So between the two sidebands there's a gap of six hundred hertz, and a good filter can fall inside this gap.
+[show ink2] But video has a lot of content near zero frequency. No gap. And that's the problem that vestigial sideband solves.
+
+# vsb | Vestigial sideband
+[show a1,d] Here's the double sideband signal again.
+[show h; pt h] And here is a realistic filter. It doesn't jump at {f c|f_c}. It slides through it.
+[show a2,v; pt v] So we keep almost all of the upper sideband, and a small piece of the lower one. A vestige. Like the footprint of something that used to be there.
+[show f1; pt f1] The formula is the same as before. Double sideband times a filter. Only the filter is different.
+[pt off; show ink1; pause 1] But now I'm worried. Part of the upper sideband near {f c|f_c} is weakened, and part of the lower one is still there. Isn't our message destroyed?
+
+# vsbdem | Demodulating VSB
+[show in,b1,b2,out,lo] Let's find out. The receiver is the coherent one. Multiply by a cosine, then a low pass filter.
+[show s1; pt s1] Multiplying shifts the spectrum up and down by {f c|f_c}. What lands at zero is M of f, times a sum. The filter shifted down, plus the filter shifted up.
+[show s2; pt s2] The other terms sit around two {f c|f_c}, and the low pass filter removes them.
+[show s3; pt s3] So the output is the message, multiplied by that sum. If the sum is a constant, the message is perfect. It doesn't matter what the filter does, as long as the two shifted copies add up to one.
+[pt off; show ink1] What one side loses, the other side has to give back. That's the entire secret of vestigial sideband.
+
+# cond | The condition on the filter
+[show f1; pt f1] So here's the condition. {H of f minus f c|H(f − f_c)}, plus {H of f plus f c|H(f + f_c)}, equals one, for all frequencies in the message.
+[show ax,h1; pt h1] In blue, the filter from the positive side, after it moved down to zero.
+[show h2; pt h2] In green, the one from the negative side, after it moved up.
+[show sum; pt sum] And the dashed line is the sum. Flat, everywhere in the band from minus W to W.
+[pt off; show ink1] For this to work, the edge must be odd symmetric around {f c|f_c}. At {f c|f_c} itself, the filter must be exactly one half.
+
+# vfilt | A real VSB filter
+[show ax,w; pt w] Here's the filter at the carrier, as on your slide.
+[show p1; pt p1] One half at {f c|f_c}.
+[show p2; pt p2] The slope goes from {f c minus f v|f_c − f_v} to {f c plus f v|f_c + f_v}. {f v|f_v} is the width of the vestige.
+[show p3; pt p3] Then it must stay at one until {f c plus W|f_c + W}.
+[show p4; pt p4] And above that, it can do whatever it likes, because there's no signal there.
+[pt off; show bw] The bandwidth is W plus {f v|f_v}. A little more than single sideband, and a lot less than double.
+[show ink1; pause 2] Check yourself. If the filter has a gain of zero point eight at one hundred kilohertz above the carrier, what must it be at one hundred kilohertz below?
+[show ink2] Zero point two. They have to add to one.
+
+# tv | Where it was used
+[show a,b1,b2,b3] The classic example is analog television in North America. The video signal had a bandwidth of about four point two megahertz.
+[show n1; pt n1] With double sideband, that would be more than eight megahertz per channel.
+[show n2; pt n2] With vestigial sideband, video and sound together fit into six megahertz.
+[pt off; show ink1] A saving of more than two megahertz, for every channel, in every city, for half a century. All because of one well designed slope. These numbers are my addition, they aren't in your slides.
+
+# compare | The whole family
+[show h,r1] Let's put the family on one page. Conventional {/ˈeɪ/ M|AM}. Two W, low efficiency, and an envelope detector.
+[show r2] Double sideband suppressed carrier. Two W, full efficiency, and a coherent receiver.
+[show r3] Single sideband. W, full efficiency, coherent receiver, and a very sharp filter or a Hilbert transformer.
+[show r4] Vestigial sideband. W plus {f v|f_v}, full efficiency, coherent, and a filter that you can really build.
+[show ink1] None of them is the best one. If somebody asks you which modulation to use, your first answer should be another question. What's expensive here? The power, the bandwidth, or the receiver?
+
+# recap | Recap
+[show r1] To wrap up. The two sidebands carry the same information, so one is enough.
+[show r2] The Hilbert transform shifts every frequency by ninety degrees.
+[show r3] Upper sideband is m cosine, minus m hat sine. Lower has the plus.
+[show r4] And in vestigial sideband, the filter can be gentle, as long as its two shifted copies add to one.
+[show nx] In the last part of this chapter, we turn on the noise, and see who survives.
+[show ink1,ul] For practice. Take a message with two tones, {f one|f₁} and two {f one|f₁}, and draw the upper sideband spectrum. Then write it in time, once as two cosines, and once with m and m hat. If both agree, you've got it. See you next time.

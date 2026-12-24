@@ -1,0 +1,178 @@
+# title | Welcome
+[show kicker,big] Welcome to chapter six, the last chapter of this course. Today, everything comes together.
+[show sub] We take the bits from chapter five, and we put them on a carrier, like in chapters three and four.
+[show note] The slides are by Professor Mohamed {/hɛlˈaʊiz/|Helaoui}, and the voice is computer generated.
+
+# plan | Plan
+[show p1; pt p1] First, the big picture. What a digital radio link looks like.
+[show p2; pt p2] Second, three ways to put bits on a carrier. Amplitude, frequency, and phase.
+[show p3; pt p3] Third, how the receiver detects the bits.
+[show p4; pt p4] And fourth, noise. We'll compare phase and frequency modulation, and there will be a clear winner.
+[pt off; show ink1] If you understood the matched filter, today will be easy.
+
+# model | The transmission model
+[show i,b1,b2,b3; hl b1; pt b1] Here's the complete link. The encoder turns the bits into a baseband signal. That was chapter five.
+[hl b2; pt b2] The new block is the up-conversion. It moves the signal to a carrier frequency.
+[hl b3; pt b3] Then the wireless channel.
+[hl; show sm,nz; pt sm] The channel adds white Gaussian noise.
+[show b4,b5,b6,o; pt b4] The receiver does everything backwards. A band pass filter, down-conversion, and detection.
+[pt off; show ink1; pause 2] Why can't we just connect the baseband pulses to an antenna? You know the answer from chapter three.
+[show ink2] The antenna would be huge, and everybody would use the same frequencies. And one more remark. The data is digital, but the wave in the air is always analog.
+
+# ask | Amplitude shift keying
+[show f; pt f] What can we change in a cosine? Only three things. The amplitude, the frequency, and the phase. So there are three basic methods.
+[show b,w; pt b] The first one, amplitude shift keying, or {/ˈeɪ/ S K|ASK}. Here are the bits.
+[pt w] For a one, we send the carrier. For a zero, we send nothing.
+[show f1; pt f1] As a formula, {/ˈeɪ/ c cosine|A_c·cos}, or zero.
+[pt off; show ink1] It's a flashlight. On, off, on, off. Very old, and very simple. The remote control of your TV works like that.
+
+# fsk | Frequency shift keying
+[show b,w; pt w] The second one, frequency shift keying, or {F S K|FSK}. The amplitude is constant. A one is a high frequency, and a zero is a low frequency.
+[show f1; pt f1] {f c plus delta f|f_c + Δf} for a one, and {f c minus delta f|f_c − Δf} for a zero.
+[pt off; show ink1; pause 2] Does it remind you of something?
+[show ink2] It's {F M|FM}, with a message that has only two values. Like whistling two different notes.
+
+# psk | Phase shift keying
+[show b,w; pt w] The third one, phase shift keying, or {P S K|PSK}. The amplitude is constant, and the frequency too. Only the phase changes.
+[show f1; pt f1] A one is a cosine. A zero is a cosine with a phase of pi. And that's the same as minus the cosine.
+[show j; pt j] Look at this point, where the bit changes. The wave suddenly turns around.
+[pt off; show ink1] With two phases, we call it binary {P S K|PSK}, or {B P S K|BPSK}. Remember it as plus or minus the same wave.
+
+# jump | Jumps in the waveform
+[show a1,w1,c1; pt c1] Let's look at the changes more closely. In {/ˈeɪ/ S K|ASK}, the wave can start and stop with a jump.
+[show a3,w3,c3; pt c3] In {P S K|PSK}, it's the worst. The jump goes from the top to the bottom.
+[show a2,w2; pt w2] In {F S K|FSK}, we can avoid it. If one oscillator changes its frequency, the phase continues smoothly.
+[pt off; show ink1; pause 2] Why do we care? What does a sharp jump mean in the frequency domain?
+[show ink2] Sharp edges need high frequencies. So a jump makes the spectrum wide.
+
+# bspec | BPSK in formulas
+[show f1; pt f1] Let's calculate it for {B P S K|BPSK}. We write one bit as a rectangular pulse {g I|g_I}, plus or minus one, times the carrier.
+[show f2; pt f2] Look at that. It's double sideband modulation, from chapter three. The message is just a sequence of rectangles.
+[show f3; pt f3] So we already know the spectrum. Half of the baseband spectrum around plus {f c|f_c}, and half around minus {f c|f_c}.
+[show f4; pt f4] And the spectrum of a rectangle is a {sink|sinc}, with a height of {T b|T_b}.
+[pt off; show ink1] Nothing new. Only old pieces in a new order. That's a good feeling at the end of a course.
+
+# bplot | The spectrum of BPSK
+[show ax,c; pt c] And here it is, around the carrier. This is the power, in decibels.
+[show m; pt m] The main lobe goes from {f c|f_c} minus one over {T b|T_b}, to {f c|f_c} plus one over {T b|T_b}. So it's two over {T b|T_b} wide. For one megabit per second, that's two megahertz.
+[show s; pt s] And here are the side lobes. The first one is only thirteen decibels below the main lobe. That's a lot.
+[pt off; show ink1] These side lobes go into the channels of your neighbours. So a real transmitter needs a filter.
+[show ink2] But be careful. A filter makes each pulse longer in time, so it can run into the next bit. That's called intersymbol interference. The filter has to be designed so that this doesn't hurt.
+
+# pros | The good and the bad
+[show h1,a1; pt a1] So is {B P S K|BPSK} good or bad? The bad things first. The jumps, so we need a filter.
+[show a2; pt a2] One bit per symbol only. For high data rates, we use more phases and amplitudes.
+[show a3; pt a3] And it needs a coherent receiver, one that knows the phase of the carrier.
+[show h2,b1; pt b1] The good things. It's simple.
+[show b2; pt b2] And it's very robust against noise. We'll prove that today.
+[pt off; show ink1] That's why Wi-Fi uses it. When you're far away from the router and the signal is weak, Wi-Fi goes back to {B P S K|BPSK}. It's slow, but it gets through.
+
+# det | Detecting BPSK
+[show i,m,c; pt m] Now the receiver. Multiply by the carrier. This is coherent detection, exactly like in chapter three.
+[show b1; hl b1; pt b1] Then integrate over one bit. That's the matched filter for a rectangular pulse, from chapter five.
+[show b2,o; hl b2; pt b2] And then decide. If the result is positive, it's a one. If not, it's a zero.
+[hl; pt off; show ink1] This multiply and integrate has a name. Correlation. It measures how similar two signals are. We ask the received wave, how much do you look like my cosine?
+
+# detm | What the decision device sees
+[show f1; pt f1] Let's calculate it for a one. Cosine times cosine is cosine squared.
+[show f2; pt f2] Which is one half, plus one half of a cosine at twice the carrier.
+[show f3; pt f3] Integrate over the bit. The fast cosine goes to zero, and we get {/ˈeɪ/ c|A_c} over two, times {T b|T_b}.
+[show f4; pt f4] For a zero, everything has a minus sign.
+[pt off; show ink1] So we have plus or minus the same number, and the threshold is zero.
+
+# detp | Watching the detector
+[show a1,w1; pt w1] Here you can see it. The received signal, for one, zero, one, one.
+[show a2,w2; pt w2] After the multiplication, the wave is always positive for a one, and always negative for a zero.
+[show a3,w3; pt w3] And the integrator climbs up, or down. It starts again at zero for each bit.
+[show d; pt d] We sample at the end of each bit, just before the reset. Plus, minus, plus, plus. The bits are back.
+
+# phase | If the phase is wrong
+[show ink1; pause 2] What happens if the receiver's carrier has a phase error phi?
+[show f1; pt f1] You know this formula. The output is multiplied by cosine of phi.
+[show l1; pt l1] A small error doesn't matter. At twenty degrees, we still have ninety four percent.
+[show l2; pt l2] At ninety degrees, there's nothing left.
+[show l3; pt l3] And at a hundred and eighty degrees, it's even worse. The signal is strong, but every single bit is inverted.
+[pt off; show ink2] This is a real problem, because a Costas loop can lock at zero or at a hundred and eighty degrees. The solution is to send a few known bits first. Then the receiver sees whether it's upside down.
+
+# fskd | Detecting FSK
+[show i,m1,b1; pt m1] Now {F S K|FSK}. There are two possible waves, so we need two correlators. The upper one asks, do you look like {f one|f₁}?
+[show m0,b0; pt m0] The lower one asks, do you look like {f naught|f₀}?
+[show s,b2,o; pt s] Then we subtract, and look at the sign. The path with the larger answer wins.
+[pt off; show ink1] It's like two people in a room. One speaks only English, the other speaks only French. You say something, and you look at who understands you.
+
+# orth | Orthogonal frequencies
+[show f1; pt f1] For this to work well, {f naught|f₀} must give nothing in the {f one|f₁} correlator. We say that the two waves are orthogonal.
+[show ax,c; pt c] The curve shows how similar the two waves are, against the distance between the two frequencies.
+[show d; pt d] The first zero is at one over two {T b|T_b}. So that's the smallest distance for orthogonal {F S K|FSK}.
+[pt off; show ink1] For one megabit per second, the two tones must be five hundred kilohertz apart. The slides don't show this condition, but they use it, when they say that the correlation is zero.
+
+# gen | The general receiver
+[show i,m1,b1,m0,b0,s,b2; pt m1] Now let's do both at once. For any two waves, {s one|s₁} for a one, and {s naught|s₀} for a zero, this receiver works.
+[show f1; pt f1] The result l is the received signal, times the difference {s one minus s naught|s₁ − s₀}, integrated over one bit.
+[pt off; show ink1] One small correction. In the slides, there's a plus between the two integrals. It must be a minus, as in the line below it.
+[show ink2] So only the difference between the two waves matters. If they were the same, you couldn't tell anything. The more different, the better. Let's put a number on that.
+
+# rho | The correlation coefficient
+[show f1; pt f1] The energy of each wave is {E b|E_b}. That's {/ˈeɪ/ c|A_c} squared over two, times {T b|T_b}.
+[show f2; pt f2] And rho tells us how similar they are. Multiply the two, integrate, and divide by {E b|E_b}.
+[show r1; pt r1] Rho equal to one means, they're identical. Useless.
+[show r2; pt r2] Rho equal to zero is orthogonal. That's {F S K|FSK}.
+[show r3; pt r3] And rho equal to minus one means, they're exactly opposite. That's {B P S K|BPSK}.
+[pt off; show ink1; pause 2] Which one do you think is the best against noise?
+[show ink2] Minus one. You can't be more different than the opposite.
+
+# geo | A picture of the difference
+[show a1,p1,l1; pt l1] Here's a picture that says it all. Draw each wave as a point. The distance from the origin is the square root of the energy. {B P S K|BPSK} has two points on opposite sides. The distance is two root {E b|E_b}.
+[show a2,p2,l2; pt l2] In {F S K|FSK}, the two waves are orthogonal, so we draw them at ninety degrees. The distance is only root two, times root {E b|E_b}.
+[pt off; show ink1] The noise pushes the point around. If it pushes it over the middle line, there's an error. So a larger distance means fewer errors.
+[show ink2] The square of the distance is four {E b|E_b} against two {E b|E_b}. A factor of two. Keep it in mind.
+
+# stat | The output with noise
+[show f1; pt f1] Now we add the noise. If a one was sent, the output has a mean of {E b|E_b} times one minus rho.
+[show f2; pt f2] And the noise gives it a variance. {N naught E b|N₀·E_b}, times one minus rho.
+[show ax,g1,t; pt g1] So the output is a bell curve around the mean. We make an error if it lands below zero. That's this red tail.
+[show f3; pt f3] What counts is how many standard deviations there are between the mean and zero. The mean over sigma. And that's the square root of {E b|E_b} times one minus rho, over {N naught|N₀}.
+
+# qf | The error probability
+[show f1; pt f1] And here's the result. The probability of error is Q of this number.
+[show ax,g,t; pt t] The Q function is just the area of the tail of a normal bell curve, to the right of u.
+[show v1; pt v1] Q of zero is one half. That's a coin toss.
+[show v2; pt v2] Q of two is about two percent.
+[show v3; pt v3] And Q of four is thirty two in a million. It falls very fast.
+[pt off; show ink1] On your calculator, you'll probably find {/ˈɜɹf siː/|erfc} instead. Q of u is one half of {/ˈɜɹf siː/|erfc}, of u over root two.
+
+# res | BPSK against FSK
+[show f1; pt f1] Now put in the numbers. {B P S K|BPSK}, rho is minus one. One minus rho is two. So we have Q of the square root of two {E b|E_b} over {N naught|N₀}.
+[show f2; pt f2] {F S K|FSK}, rho is zero. Q of the square root of {E b|E_b} over {N naught|N₀}.
+[pt off; show ink1; pause 2] Compare the two. How much more energy does {F S K|FSK} need for the same error rate?
+[show ink2] Exactly twice as much. Three decibels. And it's true at every error rate.
+
+# curve | The two curves
+[show ax,c1; pt c1] And here are the waterfall curves. {B P S K|BPSK} in blue.
+[show c2; pt c2] Coherent {F S K|FSK} in green. It's the same curve, moved three decibels to the right.
+[show d; pt d] At an error rate of ten to the minus five, {B P S K|BPSK} needs nine point six decibels, and {F S K|FSK} needs twelve point six.
+[show c3; pt c3] Now a warning. If you compare this with the last slide of the chapter, the {F S K|FSK} curve there is higher. That one is this grey curve. It belongs to a simpler receiver, that doesn't use the phase at all.
+[pt off; show ink1] It's called non-coherent detection. The formula in the slides is for the coherent one. So use the formula, not that figure.
+
+# why | So why use FSK at all?
+[show ink1; pause 2] If {B P S K|BPSK} is always better, why does anybody use {F S K|FSK}?
+[show a1; pt a1] Because the receiver can be much simpler. Two filters and two envelope detectors, and no carrier phase needed.
+[show a2; pt a2] Because there are no jumps. A continuous wave with a constant amplitude is perfect for a cheap, efficient amplifier.
+[show a3; pt a3] Bluetooth started with a smooth version of {F S K|FSK}. Small battery, short distance. There, three decibels don't matter so much.
+[pt off; show ink2] So it's engineering, as always. There's no best system. There's only the best one for the job.
+
+# link | Example: how weak can a signal be?
+[show q; pt q] One last example, with everything in it. We want one megabit per second, and an error rate of ten to the minus five. The noise density at room temperature is about four times ten to the minus twenty one watts per hertz.
+[show a1; pt a1] For {B P S K|BPSK}, we need nine point six decibels. That's a factor of nine point one.
+[show a2; pt a2] Multiply by {N naught|N₀}. We need three point six times ten to the minus twenty joules for each bit.
+[show a3; pt a3] And with a million bits per second, that's a power of thirty six {/fˈɛmtoʊwˌɑːts/|femtowatts}.
+[show a4; pt a4] {F S K|FSK} needs twice as much. Seventy three.
+[pt off; show ink1] {/fˈɛmtoʊwˌɑːts/|Femtowatts}! That's a millionth of a millionth of a milliwatt, times thirty six. A real receiver adds its own noise, so it needs more. But that's why your phone works at all.
+
+# recap | Recap
+[show r1] To wrap up the chapter. Bits can change the amplitude, the frequency, or the phase of a carrier.
+[show r2] The receiver correlates. It asks which wave the signal looks like.
+[show r3] The error rate depends on the energy per bit, and on rho, the similarity of the two waves.
+[show r4] And {B P S K|BPSK} beats {F S K|FSK} by three decibels.
+[show nx] And that's the end of the course. From a simple block diagram, to signals, to {/ˈeɪ/ M|AM}, to {F M|FM}, to bits in noise. You can now read the plan of a real radio.
+[show ink1,ul] For practice. The ratio {E b over N naught|E_b/N₀} is four. Find the error rate for {B P S K|BPSK}, and for coherent {F S K|FSK}. You should get zero point two three percent, and two point three percent. Good luck with the exam!

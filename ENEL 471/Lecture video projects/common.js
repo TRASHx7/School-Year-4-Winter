@@ -1,0 +1,26 @@
+// Shared drawing helpers. build.sh joins this file with each lecture's scenes.js to make slides.js.
+const M=(id,x,y,h,s=44,o={})=>g.p(id,x,y,h,{s,c:'m',...o});
+const col=(a,al='center')=>`<span style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:${al};line-height:1.15">${a}</span>`;
+const fr=(a,b)=>col(`<span style="padding:0 .15em .06em;border-bottom:.05em solid">${a}</span><span style="padding:.08em .15em 0">${b}</span>`);
+const itg=(a,b)=>`<span style="font-size:1.55em;line-height:1;vertical-align:middle">∫</span>`+col(`<span style="font-size:.6em;padding-bottom:.35em">${b}</span><span style="font-size:.6em;padding-top:.35em">${a}</span>`,'left');
+const sqr=a=>`√<span style="border-top:.05em solid;padding:0 .1em">${a}</span>`;
+const ax=(id,x0,y0,x1,yt,lx,ly,o={})=>{g.arr(id,[[x0,y0],[x1,y0]],{w:2.5});const xc=o.xc??x0;g.arr(id,[[xc,o.yb??y0],[xc,yt]],{w:2.5});if(lx)M(id,x1+12,y0-28,lx,o.s||32,{f:GR});if(ly)M(id,xc+(o.ldx??16),yt-22,ly,o.s||32,{f:GR})};
+const tick=(id,x,y,h,s=30,o={})=>M(id,x,y,h,s,{a:'center',...o});
+const imp=(id,x,y0,h,c=BL,lab,o={})=>{g.arr(id,[[x,y0],[x,y0-h]],{c,w:o.w||6,n:18});if(lab)M(id,x,h>0?y0-h-(o.dy||52):y0-h+8,lab,o.s||30,{a:'center',f:c})};
+const humpd=(xc,y0,w,h)=>fn((x,u)=>y0-h*Math.pow(Math.cos((u-.5)*Math.PI),.8),xc-w/2,xc+w/2,80)+'Z';
+const hump=(id,xc,y0,w,h,o={})=>g.fill(id,humpd(xc,y0,w,h),{f:o.f||'#BCD3EA',c:o.c||BL,w:3});
+const mbox=(id,x,y,w,h,t,s=40)=>{g.box(id,x,y,w,h,'');M(id,x+w/2,y+h/2-s*.68,t,s,{a:'center'})};
+const mul=(id,x,y,r=34,t='×')=>{g.fill(id,`M${x-r},${y}a${r},${r} 0 1 0 ${2*r},0a${r},${r} 0 1 0 ${-2*r},0Z`,{f:FILL,c:BL,w:3});g.p(id,x,y-r*.98,t,{s:r*1.45,b:600,a:'center'});A[id]=[x+r*.2,y+r*.5]};
+const cir=(id,x,y,r,o={})=>g.fill(id,`M${x-r},${y}a${r},${r} 0 1 0 ${2*r},0a${r},${r} 0 1 0 ${-2*r},0Z`,{f:o.f||'#fff',c:o.c||BL,w:o.w||3});
+const dotp=(id,x,y,c=INK,r=11)=>cir(id,x,y,r,{f:c,c});
+const kv=(y,dy,rows,x1=140,x2=560,s=36)=>rows.forEach(([id,a,b,c])=>{g.p(id,x1,y,a,{s,b:700,f:c||BL});g.p(id,x2,y+1,b,{s:s-2});y+=dy*(1+.55*((b.match(/\n/g)||[]).length))});
+const TT=(chap,big,part,f)=>()=>{g.p('kicker',140,250,'ENEL 471',{s:44,b:600,f:BL});g.p('big',140,320,big,{s:88,b:700}).style.lineHeight=1.12;
+ g.p('sub',140,590,chap+', recorded lecture'+(part?': '+part:''),{s:44});g.p('note',140,672,"Based on Mohamed Helaoui's chapter slides, Winter 2025\nNarrated by a computer-generated voice",{s:30,f:GR});g.path('big',fn(f,140,1780,900),{c:BL,w:4,d:3})};
+const J1=(n,x)=>{const m=Math.abs(n);let s=0;const N=400;for(let i=0;i<N;i++){const t=(i+.5)/N*Math.PI;s+=Math.cos(m*t-x*Math.sin(t))}s/=N;return n<0&&m%2?-s:s};
+const sinc=x=>Math.abs(x)<1e-9?1:Math.sin(Math.PI*x)/(Math.PI*x);
+const PI2=2*Math.PI;
+const res=(id,x,y0,y1,lab,lx)=>{const h=(y1-y0),a=y0+h*.22,b=y1-h*.22,s=(b-a)/12;let d=`M${x},${y0}V${a}`;for(let i=0;i<6;i++)d+=`L${x+16},${a+s*(2*i+.5)}L${x-16},${a+s*(2*i+1.5)}`;g.path(id,d+`L${x},${b}V${y1}`,{w:3.5});if(lab)M(id,lx??x+30,(y0+y1)/2-26,lab,36)};
+const resh=(id,x0,x1,y,lab)=>{const h=x1-x0,a=x0+h*.2,b=x1-h*.2,s=(b-a)/12;let d=`M${x0},${y}H${a}`;for(let i=0;i<6;i++)d+=`L${a+s*(2*i+.5)},${y-16}L${a+s*(2*i+1.5)},${y+16}`;g.path(id,d+`L${b},${y}H${x1}`,{w:3.5});if(lab)M(id,(x0+x1)/2,y-72,lab,36,{a:'center'})};
+const dio=(id,x,y,c=TX)=>{g.fill(id,`M${x-20},${y-20}L${x+18},${y}L${x-20},${y+20}Z`,{f:c});g.path(id,`M${x+20},${y-22}V${y+22}`,{w:5,c})};
+const cap=(id,x,y0,y1,lab,lx)=>{const m=(y0+y1)/2;g.path(id,`M${x},${y0}V${m-8}`,{w:3.5});g.path(id,`M${x},${m+8}V${y1}`,{w:3.5});g.path(id,`M${x-28},${m-8}H${x+28}`,{w:5});g.path(id,`M${x-28},${m+8}H${x+28}`,{w:5});if(lab)M(id,lx??x+40,m-26,lab,36)};
+const vsrc=(id,x,y,lab,lx,ly)=>{cir(id,x,y,34,{f:'#fff',c:TX,w:3.5});g.path(id,`M${x-18},${y}q9,-20 18,0t18,0`,{w:3});if(lab)M(id,lx??x-130,ly??y-26,lab,36)};

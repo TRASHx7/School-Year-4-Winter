@@ -1,0 +1,154 @@
+# title | Welcome
+[show kicker,big] Welcome to chapter three of {E N E L, four seventy one|ENEL 471}. This is the longest chapter of the course, and it's all about one idea. Put the message on the amplitude of a carrier.
+[show sub] In this first part, we do conventional {/ˈeɪ/ M|AM}. That's the thing written on the old radio in your grandparents' kitchen.
+[show note] The material follows Professor Mohamed {/hɛlˈaʊiz/|Helaoui's} slides, and the voice is computer generated.
+
+# plan | Chapter map
+[show m1; pt m1] The chapter has four stops. Conventional {/ˈeɪ/ M|AM}, which is easy to receive, but wastes power.
+[show m2; pt m2] Double sideband suppressed carrier. It saves the power, but the receiver gets harder.
+[show m3; pt m3] Single sideband and {/vɛstˈɪdʒəl/|vestigial} sideband, which save bandwidth too.
+[show m4; pt m4] And noise, where we find out how much all of these choices cost us.
+[pt off; show ink1] Watch the pattern. Every step saves something in the air, and pays for it in the receiver. There is no free lunch, there's only a choice of who pays.
+
+# mod | What is modulation?
+[show in,b,out] Modulation. A message comes in at baseband, with frequencies from zero to {f m|f_m}. What comes out sits around a carrier frequency, from {f c minus f m|f_c − f_m}, to {f c plus f m|f_c + f_m}.
+[show car; pt car] The carrier comes in from below. It's a sinusoid, at a frequency much larger than anything inside the message.
+[show def; pt off] Formally, modulation is a process by which some characteristic of a carrier is varied, in accordance with the message.
+[show ch] So what can you vary? A sinusoid has an amplitude, a frequency, and a phase. That's the whole list. Change the amplitude, and you have chapter three. Change the other two, and you have chapter four.
+[show ink1] I like to think of the carrier as a truck. The message is the cargo. Nobody at the destination cares about the truck. But without it, the cargo doesn't leave the warehouse.
+
+# product | Product modulation
+[show f1] So let's vary the amplitude. The most obvious way is to multiply. Message times carrier. This is called product modulation.
+[show l1,w1; pt l1] Here's a message. It's positive for a while, and then it goes negative.
+[show l2,w2; pt l2] Here is the carrier. Fast, constant, and boring.
+[show l3,w3; pt l3] And here is the product. The fast wave now swells and shrinks with the message. It looks great.
+[show rv; pt rv] But look at this point, where the message crosses zero. The carrier flips upside down. This is called a phase reversal.
+
+# envprob | The envelope problem
+[show l1,w1; pt l1] Why should we care about the flip? Because of the receiver. The simplest receiver in the world just follows the peaks of the wave. That's called an envelope detector.
+[show l2,w2,e2; pt l2] So let's follow the peaks of our product signal, in red.
+[show l3,w3; pt l3] And compare it with the message. Where the message was positive, it's perfect. Where it was negative, the detector gives us the mirror image.
+[pt off; show ink1] The envelope is the absolute value of m of t. The sign is lost, so information is lost. That's distortion, and you would hear it.
+[show ink2] We have two ways out. Build a smarter receiver, which is the next lecture. Or change the signal, so that the envelope never touches zero. That one is conventional {/ˈeɪ/ M|AM}.
+
+# conv | Conventional AM
+[show f0] The trick is almost too simple. The problem was that the message goes negative. So, add a constant. Lift it up, so that it never does.
+[show f1; pt f1] Here is conventional {/ˈeɪ/ M|AM}. The carrier, multiplied by one plus {k /ˈeɪ/ m of t|k_a m(t)}.
+[show k; pt k] {k /ˈeɪ/|k_a} is a constant called the amplitude sensitivity. It says how strongly the message pushes the amplitude. If the message is in volts, {k /ˈeɪ/|k_a} is in one over volts, so the product has no unit.
+[show c; pt c] For the trick to work, one plus {k /ˈeɪ/ m|k_a m} must stay positive. So the magnitude of {k /ˈeɪ/ m of t|k_a m(t)} must be at most one, for all t.
+[show mu; pt mu] And the largest value of that magnitude has a name. The modulation factor, mu. In percent, it's called the percentage modulation.
+[pt off; show ink1] So the entire design comes down to one number. Keep mu at or below one, and life is easy.
+
+# mu | Modulation factor in pictures
+[show l1,w1; pt l1] Three pictures. On top, mu is one half. The envelope is a perfect copy of the message, just lifted.
+[show l2,w2; pt l2] In the middle, mu is exactly one. One hundred percent modulation. The envelope just touches zero, and it still works.
+[show l3,w3; pt l3] At the bottom, mu is one and a half. The dashed line, the thing we want, goes below zero, and the carrier flips. The real envelope is now folded back up.
+[pt off; show ink1] This is overmodulation. On an old radio you hear it as an ugly crackle on the loud parts. And you can't repair it with a simple receiver.
+
+# table | Reading mu from the envelope
+[show h] In the lab you don't get to see mu. You see a wave on an oscilloscope. So let's connect mu with what you can measure, the smallest and the largest value of the envelope.
+[show r1] With mu equal to zero, there's no modulation, and the envelope is flat, at {/ˈeɪ/ c|A_c}.
+[show r2] Between zero and one, the minimum is {/ˈeɪ/ c times one minus mu|A_c(1 − μ)}, and the maximum is {/ˈeɪ/ c times one plus mu|A_c(1 + μ)}.
+[show r3] At mu equal to one, the minimum is zero and the maximum is two {/ˈeɪ/ c|A_c}.
+[show r4] And above one, one minus mu becomes negative. That's overmodulation.
+[show f; pt f] If you solve these for mu, you get a nice formula. Maximum minus minimum, over maximum plus minimum. {/ˈeɪ/ c|A_c} cancels.
+[pt off; show ink1; pause 2] Try it. The screen shows a maximum of fifteen volts, and a minimum of five. What is mu?
+[show ink2] Ten over twenty. One half. This formula, and the table for a symmetric message, assume that you are not overmodulating.
+
+# freq | Going to the frequency domain
+[show s1; pt s1] What does this signal look like in frequency? Multiply it out first. A pure carrier, plus the message times the carrier.
+[show s2; pt s2] The pure carrier is a cosine, so it's two impulses, at plus and minus {f c|f_c}, with a weight of {/ˈeɪ/ c over two|A_c/2}.
+[show s3; pt s3] The second part is a message times a cosine. That's frequency shifting, from chapter two. Two copies of the message spectrum, one at plus {f c|f_c}, one at minus {f c|f_c}, each scaled by {k /ˈeɪ/ /ˈeɪ/ c over two|k_a A_c/2}.
+[pt off; show ink1] That's the whole derivation. No integrals. If you're ever stuck on a problem in this course, multiply it out and use frequency shifting. It works surprisingly often.
+
+# spec | The AM spectrum
+[show a1,m1; pt m1] Now the picture. This is the message spectrum. It has a bandwidth of W.
+[show a2,m2,c2; pt c2] And this is the {/ˈeɪ/ M|AM} signal. Around {f c|f_c}, we see the carrier, one tall line.
+[show usb; pt usb] The part above {f c|f_c} is the upper sideband, {U S B|USB}.
+[show lsb; pt lsb] The part below is the lower sideband, {L S B|LSB}. On the negative side it's mirrored, so upper always means farther away from zero.
+[show bw; pt bw] And the bandwidth is two W. Twice the message.
+[pt off; show ink1] Now look at this critically. The carrier line is the same, no matter what you say. It carries no information. And the two sidebands are mirror images, so they say the same thing twice.
+[show ink2] So there are two kinds of waste in this picture. Keep that in mind, because the rest of the chapter is about removing them, one at a time.
+
+# power | Where does the power go?
+[show s1; pt s1] Let's put a number on the first kind of waste. Again we split the signal into the carrier and the sidebands. By the way, on your slide the second term is missing the factor {/ˈeɪ/ c|A_c}. It should be there, and the next lines on the slide do include it.
+[show s2; pt s2] The power of the carrier is {/ˈeɪ/ c squared over two|A_c²/2}, as for any sinusoid.
+[show s3; pt s3] The power of the sidebands is {/ˈeɪ/ c squared, k /ˈeɪ/ squared over two|A_c² k_a²/2}, times the mean square value of the message.
+[show s4; pt s4] The efficiency, eta, is the useful part divided by the total. {/ˈeɪ/ c squared over two|A_c²/2} cancels everywhere, and this is what remains.
+[pt off; show ink1] The useful part is the sidebands. The carrier is the truck, and we pay for the fuel. This assumes that the message has an average of zero, which is true for audio.
+
+# procon | Advantages and drawbacks
+[show p,p1] Let's be fair. What do we get from conventional {/ˈeɪ/ M|AM}? There's no phase reversal, so the envelope is a true copy of the message.
+[show p2] And so the receiver is a diode, a resistor and a capacitor. It costs almost nothing. One expensive transmitter, a million cheap receivers. For broadcasting in the nineteen twenties, that was exactly the right choice.
+[show d,d1] The drawbacks. Low power efficiency, because most of the power sits in the carrier.
+[show d2] And a high bandwidth. Two W, for a message of W.
+
+# ex1 | Example: single tone, part 1
+[show q] The example from your slides. The message is a single tone, {/ˈeɪ/ m cosine of two pi f m t|A_m cos(2πf_m t)}. Find the signal in time, the spectrum, and the efficiency. There's no solution on the slides, so we'll do it here.
+[show qp; pause 4] Pause the video, and try part {/ˈeɪ/|a} and part b.
+[show s1; pt s1] Part {/ˈeɪ/|a}. Put the message into the formula. {k /ˈeɪ/ times /ˈeɪ/ m|k_a A_m} is the largest value of {k /ˈeɪ/ m|k_a m}, so that's mu.
+[show s2; pt s2] For part b, multiply out, and use the product of two cosines. You get the sum frequency and the difference frequency, each with half the amplitude.
+[show s3; pt s3] So we have three cosines. One at {f c|f_c}, one at {f c plus f m|f_c + f_m}, one at {f c minus f m|f_c − f_m}.
+[show ax,i1,i2; pt i2] And in the spectrum, each cosine is a pair of lines. The carrier lines have a weight of {/ˈeɪ/ c over two|A_c/2}, and the side lines have {mu /ˈeɪ/ c over four|μA_c/4}. I only draw the positive side here. The negative side is a mirror image.
+
+# ex2 | Example: single tone, part 2
+[show s1; pt s1] Part c, the efficiency. The mean square of a cosine is {/ˈeɪ/ m squared over two|A_m²/2}. So {k /ˈeɪ/ squared|k_a²} times that is mu squared over two.
+[show s2; pt s2] Put it into the formula, multiply by two, and we get mu squared, over two plus mu squared.
+[show ax,w; pt w] Here it is as a curve.
+[show p1; pt p1] At mu equal to one half, the efficiency is one ninth. Eleven percent.
+[show p2; pt p2] And at the very best, mu equal to one, it's one third.
+[pt off; show ink1] Think about that. Even at the limit, two thirds of the power goes into a carrier that says nothing. If your transmitter sends thirty kilowatts, twenty of them are just the truck.
+[show ink2] And real speech is quiet most of the time, so in practice it's even worse.
+
+# demod | Demodulation
+[show in,b,out] Now the way back. Demodulation recovers the original message from the modulated signal. It's the inverse of modulation.
+[show car; pt car] Notice that this time the carrier input is optional. That gives us two families.
+[show t1; pt t1] Non coherent demodulators don't need to recover the carrier. The envelope detector belongs here.
+[show t2; pt t2] Coherent demodulators do need it, with the right frequency and the right phase. That's harder, and that's the next lecture.
+
+# switch1 | The switching modulator
+[show c0,c1,c2,c3] Before the receiver, one circuit that makes {/ˈeɪ/ M|AM}. It's called the switching modulator, and it's wonderfully lazy. We add the carrier and the message in series, and put them through a diode.
+[show v; pt v] The diode acts as a switch. Forward biased, it {/kəndˈʌkts/|conducts}, and the output follows the input. Reverse biased, it blocks, and the output is zero.
+[show ink1; pt off] We make the carrier much larger than the message. So it's the carrier alone that decides when the switch opens and closes. The message just comes along for the ride.
+
+# switch2 | A switch is a multiplication
+[show f1; pt f1] So the output is the input, multiplied by a pulse train that is one when the carrier is positive, and zero when it's negative.
+[show ax,w; pt w] Here it is. On for half a period, off for half a period.
+[show f2; pt f2] This pulse train is periodic, so it has a Fourier series. A constant of one half, a cosine at {f c|f_c} with two over pi, a cosine at three {f c|f_c}, and so on. Only the odd ones.
+[show s1; pt s1] Now multiply. We're looking for everything that ends up near {f c|f_c}. The carrier times one half is one. The message times the first cosine is the other.
+[show s2; pt s2] Together, that's exactly the form of an {/ˈeɪ/ M|AM} signal. And {k /ˈeɪ/|k_a} is four over pi {/ˈeɪ/ c|A_c}.
+[pt off; show ink1] A diode did all of that. Any device that is not linear will mix signals together. Sometimes that's a problem, and sometimes it's your modulator.
+
+# switch3 | Clean up with a filter
+[show ax,all] But the multiplication gives us a lot more than we asked for. This is everything at the output. The message at zero. Lines at the even harmonics. More copies of the message at the odd harmonics.
+[show bp; pt bp] So we use a band pass filter around {f c|f_c}, with a width of two W. Now you see why chapter two came first.
+[show n1; pt off] And a price. Because we needed a carrier much larger than the message, mu is small. So the efficiency of this modulator is very low.
+
+# det1 | The envelope detector
+[show src,d,c,r] And now the most famous receiver in history. A diode, a capacitor, and a resistor. That's it.
+[show goal; pt goal] The goal is to follow the envelope, {/ˈeɪ/ c times one plus k /ˈeɪ/ m|A_c(1 + k_a m(t))}.
+[show ch; pt ch] When the input is above the capacitor voltage, the diode {/kəndˈʌkts/|conducts}, and the capacitor charges quickly, through the small resistances of the source and the diode.
+[show dis; pt dis] When the input falls below, the diode blocks. Now the capacitor is alone with the load resistor, and it discharges slowly.
+[pt off; show ink1] Charge fast, discharge slowly. It's like a ratchet. It jumps up to each peak, and then it slips down a bit, until the next peak catches it.
+
+# det2 | Watch it work
+[show ax,s] Let me simulate it. In gray, the {/ˈeɪ/ M|AM} signal.
+[show v; pt v] And in blue, the voltage on the capacitor. You can see it jump up at each peak, and sag in between.
+[show zoom; pt zoom] The small saw teeth are called ripple. They're at the carrier frequency, far above the message, so a simple low pass filter removes them.
+[pt off; show ink1] There's also a constant left over, because the envelope is one plus the message. A capacitor in series blocks it, and you have your audio.
+
+# rc | Choosing the time constant
+[show c1; pt c1] Now the design. Two conditions. Charging must be fast compared with one carrier period. The slide writes only the sum of the resistances here. A resistance is not a time, so it needs the capacitor too.
+[show c2; pt c2] And the discharge must be slow compared with the carrier period, but fast compared with the message.
+[show a1,w1; pt w1] If R C is too small, the capacitor falls after every peak. Huge ripple.
+[show a2,w2; pt w2] If R C is too large, it can't follow the envelope down. It just hangs in the air. That's called diagonal clipping.
+[pt off; show ex; pause 2] A quick design. The carrier is at one megahertz, and the audio goes up to five kilohertz. Which R C would you take?
+[show ink1] One over {f c|f_c} is one microsecond. One over W is two hundred microseconds. Take something in the middle, on a logarithmic scale. About fourteen microseconds. For example ten kiloohms, and one point four nanofarads.
+
+# recap | Recap
+[show r1] Let's wrap up. Modulation varies something on a carrier. Here, the amplitude.
+[show r2] Conventional {/ˈeɪ/ M|AM} adds a constant, so that the envelope is the message. Keep mu at one or below.
+[show r3] The bandwidth is two W, and at best one third of the power is useful for a single tone.
+[show r4] A diode can make it, and a diode can receive it.
+[show nx] Next time we throw away the carrier. The power problem is solved, and the diode receiver stops working. Then we'll have to be clever.
+[show ink1,ul] To practise. A tone with mu equal to zero point eight, and a carrier of ten volts. Find the maximum and the minimum of the envelope, and the efficiency. You should get eighteen volts, two volts, and about twenty four percent. See you next time.

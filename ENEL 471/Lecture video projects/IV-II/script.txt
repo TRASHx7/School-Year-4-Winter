@@ -1,0 +1,188 @@
+# title | Welcome
+[show kicker,big] Welcome back. This is part two of angle modulation. Today we ask what an {F M|FM} signal looks like in frequency, how much bandwidth it needs, and how to make one.
+[show sub] It's the longest lecture of the chapter, so take a break in the middle if you need one.
+[show note] The slides are by Professor Mohamed {/hɛlˈaʊiz/|Helaoui}, and the voice is computer generated.
+
+# plan | Plan
+[show p1; pt p1] We begin with narrowband {F M|FM}. That's the easy case, and it looks almost like {/ˈeɪ/ M|AM}.
+[show p2; pt p2] Then wideband {F M|FM}, where the Bessel functions come in. Don't worry, they're only a table of numbers for us.
+[show p3; pt p3] Then the practical question. How much bandwidth do I reserve? There are two answers, Carson's rule, and the one percent rule.
+[show p4; pt p4] And at the end, the hardware. The voltage controlled oscillator, and the frequency multiplier.
+[pt off; show ink1] If you remember one symbol from today, make it beta.
+
+# hard | Why FM is harder than AM
+[show f1; pt f1] Here's the signal from last time. The message is inside an integral, and the integral is inside a cosine.
+[show f2; pt f2] In {/ˈeɪ/ M|AM}, the spectrum was easy. Take the message spectrum, and move it to {f c|f_c}. That works because {/ˈeɪ/ M|AM} multiplies the message by a carrier.
+[pt off; show ink1] But in {F M|FM}, the message is inside the cosine. That's not linear. If you send the sum of two messages, you don't get the sum of the two spectra.
+[show ink2] So we do what engineers always do when something is hard. We start with the simplest case, one cosine.
+
+# cosine | FM with a cosine message
+[show f1; pt f1] The message is {/ˈeɪ/ m|A_m}, cosine two pi {f m|f_m} t.
+[show f2; pt f2] So the instantaneous frequency is {f c|f_c}, plus {k f /ˈeɪ/ m|k_f A_m} times the cosine.
+[show f3; pt f3] This product has a name. Delta f, the frequency deviation. It's how far the frequency moves away from the carrier.
+[show f4; pt f4] Now integrate to get the angle. The integral of the cosine gives a sine, and it puts {f m|f_m} in the denominator.
+[show f5; pt f5] So we have delta f over {f m|f_m}. That's beta, the modulation index.
+[show f6; pt f6] And with it, the signal gets short. {/ˈeɪ/ c|A_c} cosine of two pi {f c|f_c} t, plus beta sine two pi {f m|f_m} t.
+
+# beta | What beta means
+[show ax,w; pt w] You can read beta in two ways. First, it's the largest phase error, in radians. How far the arrow gets ahead of the unmodulated carrier.
+[pt off; show ink1] Second, it's a ratio. How far the frequency moves, over how fast it moves. A child on a swing. Delta f is how far you swing, and {f m|f_m} is how often.
+[show ink2] And a warning. Delta f and the bandwidth are not the same thing. Delta f depends on the volume of the message. {f m|f_m} depends on its pitch. They're independent, and we'll see that the bandwidth needs both.
+
+# types | Narrowband and wideband
+[show a,a1; pt a] We split {F M|FM} into two worlds. If beta is small, we call it narrowband.
+[show b,b1; pt b] If beta is larger than one, it's wideband.
+[pt off; show ink1] The slide puts the border at one. But the approximations that we're going to use need beta to be a lot smaller than one. A good practical limit is about zero point three.
+
+# nbfm | Narrowband FM
+[show f1; pt f1] Let's do narrowband first. Expand the cosine of the sum. Cosine cosine, minus sine sine.
+[show f2; pt f2] Now, beta is tiny. The cosine of a tiny angle is one. And the sine of a tiny angle is the angle itself.
+[show f3; pt f3] So the scary cosine inside a cosine is gone. What's left is a carrier, minus beta times a product of two sines.
+[show f4; pt f4] Write the product as a sum. A carrier, plus one line at {f c plus f m|f_c + f_m}, minus one line at {f c minus f m|f_c − f_m}.
+[pt off; show ink1] Does this look familiar?
+
+# nbam | Narrowband FM against AM
+[show f1; pt f1] Here's {/ˈeɪ/ M|AM} from chapter three.
+[show f2; pt f2] And here's narrowband {F M|FM}. The same three terms. Only one sign is different.
+[show a1,s1,a2,s2; pt s2] In the spectrum, the lower sideband points down. That's all.
+[pt off; show ink1] So the bandwidth is two {f m|f_m}, just like {/ˈeɪ/ M|AM}. And it doesn't depend on the deviation, as long as beta is small.
+
+# phasor | What one minus sign does
+[show a1,c1,u1,l1; pt c1] But how can one minus sign turn an amplitude change into a frequency change? Draw the arrows. This is {/ˈeɪ/ M|AM}. A carrier, and two small arrows for the sidebands. They rotate in opposite directions.
+[show r1; pt r1] Their sum always points along the carrier. So the carrier gets longer and shorter. Amplitude.
+[show a2,c2,u2,l2; pt c2] And here's narrowband {F M|FM}. One of them is flipped.
+[show r2; pt r2] Now the sum is always at a right angle to the carrier. It pushes the arrow sideways, up and down. So the angle changes. Phase.
+[pt off; show ink1] Look closely, and the arrow also gets a tiny bit longer. A real {F M|FM} signal has a constant length. That small error is the price of our approximation, and it's why it only works for small beta.
+
+# nbex | Example: narrowband FM
+[show q; pt q] Example. The message is two, cosine of two thousand pi t. The carrier is at one hundred kilohertz, with amplitude one. We want a beta of zero point one.
+[pt off; pause 3] Which {k f|k_f} do we need, and what's the deviation? Pause, and try it.
+[show a1; pt a1] Two thousand pi means that {f m|f_m} is one thousand hertz. Delta f is beta times {f m|f_m}. One hundred hertz.
+[show a2; pt a2] And delta f is {k f|k_f} times {/ˈeɪ/ m|A_m}, which is two volts. So {k f|k_f} is fifty hertz per volt.
+[show a3; pt a3] The signal. A carrier with amplitude one. Plus zero point zero five at one hundred and one kilohertz. Minus zero point zero five at ninety nine.
+[show ax,s; pt s] And for the spectrum, divide by two, because half of everything is at negative frequencies.
+[pt off; show ink1] The frequency moves by only one hundred hertz, but the bandwidth is two thousand. Isn't that strange? It shows you that bandwidth and deviation are different things.
+
+# wide1 | Wideband: a periodic envelope
+[show f1; pt f1] Now the wideband case. No approximations any more. Write the signal as the real part of a complex exponential, and take the carrier out.
+[show f2; pt f2] What's left is called the complex envelope. {/ˈeɪ/ c|A_c}, e to the j beta sine two pi {f m|f_m} t.
+[pt off; show ink1; pause 2] Here's the key. The sine repeats itself every one over {f m|f_m} seconds. So what can you say about the envelope?
+[show ink2] It's periodic too. And what do we do with periodic signals? Chapter two. A Fourier series.
+[show f3; pt f3] So it's a sum of lines, spaced by {f m|f_m}. We only need the coefficients.
+
+# wide2 | The Bessel functions appear
+[show f1; pt f1] Here's the coefficient. The usual integral over one period.
+[show f2; pt f2] Replace two pi {f m|f_m} t by x, and it becomes an integral that depends only on n and beta.
+[pt off; show ink1] Nobody can solve this integral with ordinary functions. So mathematicians gave it a name, and made tables. The Bessel function of the first kind, of order n.
+[show f3; pt f3] So the coefficient is {/ˈeɪ/ c|A_c}, times {J n of beta|J_n(β)}. Done.
+[pt off; show ink2] There's nothing mysterious about them. Nobody can calculate a sine by hand either. You press a button.
+
+# bessel | The Bessel functions
+[show ax,j0; pt j0] Here they are. {J zero|J₀} is the carrier. It begins at one, when there's no modulation, and goes down.
+[show j1; pt j1] {J one|J₁} is the first pair of lines.
+[show j2,j3; pt j3] And {J two|J₂} and {J three|J₃}. Each new pair needs a larger beta before it wakes up.
+[show z; pt z] Look at this point. At beta equal to two point four, {J zero|J₀} is exactly zero. The carrier has disappeared. All of the power is in the sidebands.
+[pt off; show ink1] Engineers use this to measure the deviation of a transmitter. Turn up the volume until the carrier line vanishes on the spectrum analyzer. Then beta is two point four. That trick isn't in your slides, but it's very elegant.
+
+# props | Useful properties
+[show f1; pt f1] A few properties that you'll use. The negative orders. {J minus n|J₋ₙ} is the same as {J n|J_n}, with a minus sign if n is odd.
+[show f2; pt f2] That's exactly the flipped lower sideband that we saw in narrowband {F M|FM}.
+[show f3; pt f3] For small beta, {J n|J_n} is beta to the n, over two to the n, n factorial. So {J one|J₁} is about beta over two, and everything after that is tiny. Narrowband {F M|FM} again.
+[show f4; pt f4] The next one gives you a higher order from two lower ones. Good if your table is short.
+[show f5; pt f5] And this one isn't on the slide, but it's important. The sum of all the squares is one. So the total power doesn't depend on beta. We knew that already.
+
+# spec | The FM spectrum
+[show f1; pt f1] Put everything together. An {F M|FM} signal is a sum of cosines at {f c plus n f m|f_c + n·f_m}, each with an amplitude of {/ˈeɪ/ c J n of beta|A_c J_n(β)}.
+[show ax,s; pt s] Here it is, for a beta of two. The carrier, and lines on both sides, spaced by {f m|f_m}.
+[pt off; show ink1] In principle, there are infinitely many lines. So the bandwidth of {F M|FM} is infinite.
+[show ink2] In practice, they die out very quickly after a while. So the real question is, where do we stop?
+[show ink3] And a typing error on your slide. The cosine there has an extra j inside. Cross it out.
+
+# case1 | Case one: a louder message
+[show t; pt t] Two experiments. In the first one, we keep the pitch, and make the message louder. So {f m|f_m} is constant, and delta f grows.
+[show a1,s1; pt s1] Beta equal to one.
+[show a2,s2; pt s2] Beta equal to two.
+[show a3,s3; pt s3] And beta equal to five.
+[pt off; show ink1] The spacing of the lines stays the same, but there are more and more of them. The spectrum gets wider. The marks show plus and minus delta f.
+
+# case2 | Case two: a deeper message
+[show t; pt t] In the second experiment, we keep the volume, so delta f is constant. And we make the pitch deeper.
+[show a1,s1; pt s1] Again, beta equal to one.
+[show a2,s2; pt s2] Two.
+[show a3,s3; pt s3] And five.
+[pt off; show ink1; pause 1] Now the lines move closer together, but the width hardly changes. It comes closer and closer to two delta f.
+[show ink2] So for large beta, the bandwidth is about two delta f. And for small beta, it's two {f m|f_m}. Somebody should put these two together in one formula.
+
+# carson | Carson's rule
+[show f1; pt f1] And somebody did. John Carson, in the nineteen twenties. The bandwidth is two times delta f, plus {f m|f_m}.
+[show f2; pt f2] Or, with beta, two {f m|f_m} times one plus beta. The same thing.
+[show f3; pt f3] For small beta, it becomes two {f m|f_m}. For large beta, about two delta f. Both of our cases are in there.
+[pt off; show ink1] It's a rule of thumb. It doesn't promise an exact percentage. But I checked it with the computer, and for beta between zero point one and thirty, it always contains at least ninety six percent of the power.
+[show ink2] For a real message, use the highest frequency in the message instead of {f m|f_m}. That's the worst case.
+
+# cex | Example: Carson's rule
+[show q; pt q] Example. The message is two, cosine two pi {f m|f_m} t, with {f m|f_m} equal to ten kilohertz. And {k f|k_f} is ten thousand hertz per volt.
+[pt off; pause 3] Find the deviation, beta, and the bandwidth.
+[show a1; pt a1] Delta f. Ten thousand times two. Twenty kilohertz.
+[show a2; pt a2] Beta. Twenty over ten. Two.
+[show a3; pt a3] Carson. Two times twenty plus ten. Sixty kilohertz.
+[show ax,s; pt s] And the amplitudes come from the Bessel table. Zero point two two for the carrier. Then zero point five eight, zero point three five, zero point one three, and zero point zero three.
+[show b; pt b] Carson keeps three lines on each side. I added up the squares, and that's ninety nine point eight percent of the power. Not bad for a rule of thumb.
+
+# onep | The one percent bandwidth
+[show f1; pt f1] If you need something stricter, use the one percent rule. Keep every line that's larger than one percent of the unmodulated carrier.
+[show f2; pt f2] Find the largest n for which {J n of beta|J_n(β)} is still above zero point zero one. We call it {n max|n_max}. The bandwidth is then two {n max|n_max} times {f m|f_m}.
+[show t; pt t] Here's the table. For a beta of one, six lines. For two, eight. For five, sixteen.
+[pt off; show ink1] Our example has a beta of two. So eight lines, times ten kilohertz, gives eighty kilohertz. Carson said sixty.
+[show ink2] Who's right? Both. Carson is about the power, and the one percent rule is about each single line. If your neighbour is very sensitive, you use the strict one.
+
+# curve | The universal curve
+[show ax,c; pt c] The slides also give the same table as a curve. Beta on the horizontal axis, and the bandwidth divided by delta f on the vertical axis. Both are logarithmic.
+[show cc; pt cc] And I added Carson's rule in green. It's a little lower, almost everywhere.
+[show l; pt l] For large beta, both go towards two. The bandwidth becomes two delta f.
+[pt off; show ink1] So on the left side, for small beta, you pay a lot of bandwidth for very little deviation. On the right side, you use it well.
+
+# radio | FM broadcasting
+[show q; pause 2; pt q] Now a real one. {F M|FM} radio. A deviation of seventy five kilohertz, and audio up to fifteen kilohertz. What's the bandwidth?
+[show a1; pt a1] Beta is seventy five over fifteen. Five.
+[show a2; pt a2] Carson gives two times ninety. One hundred and eighty kilohertz.
+[show a3; pt a3] The one percent rule gives sixteen lines, times fifteen. Two hundred and forty.
+[pt off; show ink1] And the stations are two hundred kilohertz apart. That's why you find ninety eight point one, and ninety eight point three, but nothing in between. For comparison, an {/ˈeɪ/ M|AM} station uses ten.
+
+# vco | The voltage controlled oscillator
+[show m,b,o; hl b; pt b] So how do we build it? The direct way is a voltage controlled oscillator. The voltage at the input decides the frequency at the output. That's exactly the definition of {F M|FM}.
+[hl; show f1; pt f1] With no voltage, it runs at {f naught|f₀}. And the message moves it up and down.
+[pt off; show ink1] A singer who follows the hand of the conductor. Hand up, higher note. Hand down, lower note.
+
+# hartley | Inside: the Hartley oscillator
+[show c1; pt c1] Here's an example from your slides, the Hartley oscillator. A transistor, two coils, and a capacitor. The coils and the capacitor decide the frequency.
+[show v; pt v] The trick is the capacitor. It's a varactor, a diode whose capacitance changes with the voltage. So the message changes C, and C changes the frequency.
+[show f1; pt f1] The resonance is one over two pi, times the square root of L C.
+[show f2; pt f2] For a small change of C, the frequency changes by half as much, in percent, and in the other direction. More capacitance, lower frequency. That's the minus sign.
+[pt off; show ink1; pause 2] A quick one. C goes up by one percent. What happens to the frequency?
+[show ink2] It goes down by half a percent. And this simple rule only works for small changes. So this circuit gives you a small deviation, at a low carrier.
+
+# mult | From small to large
+[show m,b1,b2,b3,b4,b5,lo,out] And that's a problem, because radio needs a large deviation, at a high carrier. The solution is this chain.
+[hl b1; pt b1] The oscillator gives {f naught|f₀}, with a small delta f.
+[hl b2; pt b2] A frequency multiplier multiplies everything by N. The carrier, and the deviation too. It's a nonlinear device and a filter, that keeps the {/ˈɛnθ/|Nth} harmonic.
+[hl b3,lo; pt b3] The mixer only moves the carrier. It adds or subtracts {f one|f₁}, and doesn't touch the deviation.
+[hl b4; pt b4] Then another multiplier, by M.
+[hl b5; pt b5] And a filter to clean up.
+[hl; pt off; show ink1] So the multipliers set the deviation, and the mixer sets the carrier. Two knobs, for two numbers. {f m|f_m} never changes, so beta grows by N times M.
+
+# armex | Example: building an FM station
+[show q; pt q] Let me put numbers in it. This example is mine. Begin with two hundred kilohertz, and a deviation of only twenty five hertz.
+[show a1; pt a1] Multiply by sixty four. The carrier is twelve point eight megahertz, and the deviation is one point six kilohertz.
+[show a2; pt a2] Mix with ten point nine megahertz, and take the difference. One point nine megahertz. The deviation is still one point six kilohertz.
+[show a3; pt a3] Multiply by forty eight. Ninety one point two megahertz, with a deviation of seventy six point eight kilohertz. An {F M|FM} station, in the right band.
+[pt off; show ink1; pause 2] And what if you had no mixer? What would the carrier be?
+[show ink2] Two hundred kilohertz, times three thousand and seventy two. Over six hundred megahertz. Completely wrong. That's why we need the mixer.
+
+# recap | Recap
+[show r1] To wrap up. Beta is delta f over {f m|f_m}, and it decides everything.
+[show r2] Small beta. Three lines, like {/ˈeɪ/ M|AM}, with one sign flipped.
+[show r3] Large beta. Many lines, with heights from the Bessel functions, and constant total power.
+[show r4] Carson's rule. Two times, delta f plus {f m|f_m}. The one percent rule is stricter.
+[show nx] Next time, the receiver. How do we get the message back, and what does all this bandwidth buy us against noise?
+[show ink1,ul] For practice. Double the volume of the message in our Carson example, and find the new beta, and both bandwidths. Be careful, the bandwidth doesn't double. See you next time.

@@ -1,0 +1,180 @@
+# title | Welcome
+[show kicker,big] Welcome to the last part of chapter four. We have a beautiful {F M|FM} signal in the air. Now we have to get the message back.
+[show sub] And then we add the noise, and find out what all that bandwidth was good for.
+[show note] The slides are by Professor Mohamed {/hɛlˈaʊiz/|Helaoui}, and the voice is computer generated.
+
+# plan | Plan
+[show p1; pt p1] First, the frequency discriminator. It turns {F M|FM} into {/ˈeɪ/ M|AM}, and that we can already demodulate.
+[show p2; pt p2] Second, the phase locked loop. It's a more modern way, and you'll find it in almost every radio chip.
+[show p3; pt p3] Third, noise. We'll get a formula that shows how {F M|FM} buys quality with bandwidth.
+[show p4; pt p4] And fourth, two consequences. The threshold effect, and a clever trick called pre-emphasis.
+[pt off; show ink1] In chapter three, the best figure of merit was one. Today we go above it.
+
+# block | The idea of the discriminator
+[show in,b1; hl b1; pt b1] Here's the first idea. We don't know how to detect a frequency. But we do know how to detect an amplitude, with a cheap diode circuit. So convert one into the other.
+[show b2,out; hl b2; pt b2] Then the envelope detector does the rest.
+[hl; pt off; show ink1; pause 2] What kind of box makes high frequencies large, and low frequencies small? You've seen it in chapter two.
+[show ink2] A filter. A filter with a sloped edge. We just use the slope, the part that we normally don't want.
+
+# slope | A filter as a ramp
+[show ax,h; pt h] So here's our filter, {H one|H₁}. In the {F M|FM} band, its gain grows in a straight line. The slope is two pi {/ˈeɪ/|a}.
+[show d1; pt d1] When the message pushes the frequency up, the output is large.
+[show d2; pt d2] When the message pulls it down, the output is small.
+[pt off; show w1,w2; pt w2] And here's the result. On the left, the {F M|FM} signal that goes in. On the right, what comes out. The frequency still changes, but now the envelope changes with it.
+[pt off; show ink1] Like walking on a hillside. The further you go to the right, the higher you are. So your altitude tells me your position.
+
+# slopem | The slope circuit in formulas
+[show f1; pt f1] In formulas. {H one of f|H₁(f)} is j two pi {/ˈeɪ/|a}, times {f minus f c plus B T over two|f − f_c + B_T/2}. It's zero at the lower edge of the band.
+[show f2; pt f2] The output has an envelope of {/ˈeɪ/ c /ˈeɪ/ pi B T|A_c·a·π·B_T}, times one plus two {k f|k_f} over {B T|B_T}, times m. It looks exactly like conventional {/ˈeɪ/ M|AM}.
+[show f3; pt f3] And the same condition as for {/ˈeɪ/ M|AM}. This term must stay below one, so that the envelope never crosses zero. The {F M|FM} signal has to stay inside its band.
+[pt off; show ink1] The slides skip the reason. The filter reacts to the frequency of the moment, as if it were constant. That's an approximation, but it's a good one when the frequency changes slowly compared with the bandwidth.
+
+# balanced | The balanced discriminator
+[show f1; pt f1] There's one problem. The output has a big constant, and we don't want it. We could use a capacitor. But there's a smarter way.
+[show ax,h1,h2; pt h2] Use a second filter, {H two|H₂}, with the slope going down. It's the mirror image around {f c|f_c}.
+[show f2; pt f2] Its envelope has a minus sign in front of the message.
+[show f3; pt f3] Now subtract the two. The constants cancel, and the messages add. Four pi {/ˈeɪ/ c /ˈeɪ/ k f|A_c·a·k_f}, times m.
+[pt off; show ink1] Be careful with {H two|H₂} on the slide. The formula there is written with a plus {f c|f_c}, and that's the version for negative frequencies. Around plus {f c|f_c}, it's {f minus f c minus B T over two|f − f_c − B_T/2}.
+
+# balblk | The complete circuit
+[show in,s1,e1,s2,e2; pt s1] So here's the block diagram. Two slope circuits, two envelope detectors.
+[show sm,out; pt sm] One subtraction, and we have the message.
+[pt off; show ink1] It's the same trick as in every good measurement. Measure twice, in opposite directions, and subtract. Everything that's common to both disappears.
+
+# tuned | How it's built
+[show ax,u; pt u] In practice, nobody builds a perfect ramp. We take a resonant circuit, a coil and a capacitor, and we use one side of its resonance. This one is tuned a bit above {f c|f_c}.
+[show l; pt l] The second one is tuned a bit below. I've drawn it upside down, because we subtract it.
+[show t; pt t] And the sum is this S shaped curve. In the middle, it's nearly a perfect straight line. Much straighter than each of the two alone.
+[pt off; show ink1] The best spacing depends on the bandwidth of the resonators. The slides use a distance of three B, where two B is the bandwidth of each circuit. The curve here is computed with exactly those numbers.
+
+# limiter | One more block: the limiter
+[show in,b1,b2,b3; hl b1; pt b1] Before the discriminator, real receivers have a limiter. It clips the signal to a constant height.
+[hl; pt off; show ink1; pause 2] Why? Think about what the envelope detector does if the signal is fading, or if there's noise on the amplitude.
+[show ink2] It would hear every change of the amplitude. The limiter removes them. And it doesn't hurt the message, because in {F M|FM} nothing was written in the amplitude.
+
+# pllidea | The phase locked loop
+[show in,m,lf,v,out; pt m] The second receiver, the phase locked loop. Three blocks in a circle. A multiplier.
+[hl lf; pt lf] A loop filter, which is a low pass filter.
+[hl v; pt v] And a voltage controlled oscillator, the same thing that we used to generate {F M|FM}.
+[hl; pt off; show ink1] The idea is to follow. Imagine you drive behind a friend, and you want to keep the same distance. Your friend accelerates, you push the pedal. If I look only at your pedal, I know everything about how your friend drives.
+[show ink2] The pedal is the voltage v. The oscillator follows the {F M|FM} signal, so its control voltage must be a copy of the message.
+
+# pllsig | The signals in the loop
+[show f1; pt f1] Let's calculate it. The {F M|FM} signal is a sine, with the phase {phi one|φ₁}. And {phi one|φ₁} is two pi {k f|k_f} times the integral of the message.
+[show f2; pt f2] The oscillator gives a cosine, with a phase {phi two|φ₂}. That's two pi {k v|k_v} times the integral of the control voltage.
+[pt off; show ink1] One is a sine and the other is a cosine. That's on purpose. When the loop is locked, the two signals are ninety degrees apart.
+
+# pllerr | The multiplier measures the error
+[show f1; pt f1] Multiply them. Sine times cosine gives two terms. One at twice the carrier.
+[show f2; pt f2] And one that depends only on the difference of the phases.
+[show f3; pt f3] The loop filter removes the first one. So what's left is a constant, times the sine of {phi e|φ_e}. {phi e|φ_e} is the phase error, {phi one minus phi two|φ₁ − φ₂}.
+[show ax,c; pt c] Here's that sine. If the oscillator is behind, the voltage is positive, and the oscillator speeds up. If it's ahead, the voltage is negative, and it slows down.
+[pt off; show ink1] Have you seen this before? It's the Costas receiver from chapter three. The same idea. Measure the phase error, and use it to correct yourself.
+
+# pllnl | The loop as a model
+[show a,s,sn,k,h,o; pt s] Now a useful trick. Forget the carrier, and draw only the phases. The subtraction gives the phase error.
+[hl sn; pt sn] Then comes the sine.
+[hl h; pt h] Then the gain, and the loop filter.
+[show i; hl i; pt i] And the oscillator is just an integrator, because the phase is the integral of the frequency.
+[hl; pt off; show f1; pt f1] {K naught|K₀} collects all the constants. One half, {k v|k_v}, and the two amplitudes.
+[pt off; show ink1] The sine in the middle makes this nonlinear, and hard to solve. So what do we do?
+
+# plllin | Small errors make it linear
+[show f1; pt f1] If the loop works well, the phase error is small. And the sine of a small angle is the angle. The sine block disappears.
+[show f2; pt f2] Now everything is linear, and we can use the Fourier transform. The error is {phi one|Φ₁}, divided by one plus {L of f|L(f)}.
+[show f3; pt f3] {L of f|L(f)} is the loop gain. {K naught|K₀} times the filter, over j f.
+[pt off; show ink1] You know this formula from every course about control. Large gain, small error.
+
+# pllout | The output of the loop
+[show f1; pt f1] And the output voltage. j f over {k v|k_v}, times L over one plus L, times {phi one|Φ₁}.
+[show f2; pt f2] If the loop gain is large, L over one plus L is simply one.
+[show f3; pt f3] And multiplying by j f is a derivative in time. So v is one over two pi {k v|k_v}, times the derivative of {phi one|φ₁}.
+[show f4; pt f4] {phi one|φ₁} was the integral of the message. The derivative undoes it. And v is {k f|k_f} over {k v|k_v}, times m.
+[pt off; show ink1] The message is back. And look at what's missing. The amplitude of the signal, and the loop filter. As long as the gain is large, they don't matter.
+
+# lock | Watching the loop follow
+[show ax1,m1,v1; pt v1] I simulated a simple loop. In grey, the message. In blue, the control voltage, for a small loop gain. It's lazy. It follows, but too late, and too small.
+[show ax2,m2,v2; pt v2] And with ten times more gain, it follows almost perfectly.
+[pt off; show ink1; pause 2] So why don't we use an infinite gain?
+[show ink2] Because the loop would also follow every bit of noise. A nervous driver is as bad as a sleepy one. The designer has to choose a bandwidth, just wide enough for the message.
+
+# noise | FM with noise
+[show in,sm,nz,b1,b2,b3,b4; pt b1] Now the noise. The receiver again. A band pass filter, a limiter, a discriminator, and one more filter that keeps only the message bandwidth W.
+[show f1; pt f1] After the band pass filter, we have the {F M|FM} signal plus narrowband noise. And we write the noise as an arrow, with a length r, and an angle psi.
+[show ax,v1,v2,v3; pt v2] So here's the picture. The big arrow is the signal. The small arrow is the noise, and it can point anywhere.
+[show ang; pt ang] What does the receiver measure? Only the angle of the sum. The noise turns our arrow by this small angle.
+[pt off; show ink1] And now the important point. If you make the big arrow longer, the angle gets smaller. A strong carrier protects the phase.
+
+# noise2 | From phase noise to output noise
+[show f1; pt f1] For a strong signal, the angle error is the sideways part of the noise, {n Q|n_Q}, divided by {/ˈeɪ/ c|A_c}.
+[show f2; pt f2] The discriminator takes the derivative, over two pi. So the output is {k f|k_f} times m, that's our message, plus a noise term.
+[show f3; pt f3] The noise term is one over two pi {/ˈeɪ/ c|A_c}, times the derivative of {n Q|n_Q}.
+[pt off; show ink1; pause 2] A derivative. What does that do to the spectrum of the noise?
+[show ink2] It multiplies by j two pi f. Slow noise becomes smaller, and fast noise becomes larger.
+
+# parab | The noise parabola
+[show a1,s1; pt s1] The density of {n Q|n_Q} is flat, with a height of {N naught|N₀}, from minus {B T|B_T} over two to plus {B T|B_T} over two.
+[show a2,s2; pt s2] After the discriminator, it's multiplied by f squared over {/ˈeɪ/ c|A_c} squared. A parabola. Almost nothing in the middle, and a lot at the edges.
+[show b; pt b] And now the last filter. It keeps only the part inside W. Look at how little of the noise is left.
+[pt off; show ink1] That's the secret of {F M|FM}. By using a wide band, we push the noise out to the high frequencies, where we don't need it, and then we cut it off.
+
+# snro | The output SNR
+[show f1; pt f1] The noise power is the integral of f squared, from minus W to W. That's two W cubed over three. So we get two {N naught|N₀} W cubed, over three {/ˈeɪ/ c|A_c} squared.
+[show f2; pt f2] The message power is {k f|k_f} squared times {P m|P_m}.
+[show f3; pt f3] Divide, and here's the output signal to noise ratio.
+[show f4; pt f4] The input ratio is {/ˈeɪ/ c|A_c} squared over two W {N naught|N₀}, as always.
+[pt off; show ink1] Did you notice? In {F M|FM}, a stronger carrier doesn't make the message louder. It makes the noise quieter. That's the hiss that disappears when you drive closer to the station.
+
+# fom | The FM figure of merit
+[show f1; pt f1] So the figure of merit is three {k f|k_f} squared {P m|P_m}, over W squared.
+[show f2; pt f2] For one tone, this becomes three halves of beta squared.
+[show ax,c,d; pt c] And here it is, against beta. It grows with the square. If you double the deviation, the output gets four times better.
+[show l1,l2; pt l1] For comparison, double sideband is here at one, and {/ˈeɪ/ M|AM} at one third.
+[pt off; show ink1; pause 2] From which beta is {F M|FM} better than the best {/ˈeɪ/ M|AM}? Set three halves of beta squared equal to one third.
+[show ink2] Beta is zero point four seven. So narrowband {F M|FM} gives you nothing. You have to spend bandwidth to win.
+
+# num | FM radio in numbers
+[show q; pt q] Take {F M|FM} radio, with a beta of five. The figure of merit is three halves times twenty five. Thirty seven point five, or about sixteen decibels.
+[show q2; pt q2] {/ˈeɪ/ M|AM} had one third at best. The ratio between the two is one hundred and twelve. That's twenty and a half decibels, at the same power.
+[pt off; show ink1] And what did we pay? The bandwidth. One hundred and eighty kilohertz with Carson's rule, instead of thirty for the same audio with {/ˈeɪ/ M|AM}. Six times more.
+[show ink2] So that's the deal. Six times the bandwidth, for more than a hundred times the signal to noise ratio. {/ˈeɪ/ M|AM} can't make that trade at all.
+
+# thr | The threshold effect
+[show ax1,v1; pt v1] Too good to be true? If we keep increasing beta, can we get any quality we want? No. We assumed that the noise arrow is short. Here's a simulation with weak noise. Smooth.
+[show ax2,v2; pt v2] And here the noise is much stronger. Now and then, the noise arrow is longer than the signal arrow, and pulls it all the way around the origin. That's a full turn, and the discriminator gives a sharp spike.
+[pt off; show ink1] In your car, you hear it as clicks, just before the station disappears. And below that point, everything is gone.
+
+# thr2 | The threshold in numbers
+[show f1; pt f1] The rule. Take the signal power, over the noise in the complete {F M|FM} bandwidth, {B T|B_T}. We call that rho. It should be at least twenty, or thirteen decibels.
+[pt off; show ink1] And now you see the limit. If you {/ɪnkɹˈiːs/|increase} the bandwidth, more noise comes in, and rho gets smaller. A wider signal needs a stronger carrier, only to stay above the threshold.
+[show ink2] So {F M|FM} is either very good, or completely broken. There isn't much in between.
+
+# pre | An unfair spectrum
+[show a1,s1; pt s1] The last idea. Here's the parabola again. The noise is strongest at the edge of the message band.
+[show a2,s2; pt s2] And here's a typical message. Speech and music have little energy at high frequencies. So exactly where the noise is strong, the message is weak. The treble drowns.
+[pt off; show ink1] What would you do? You could cut off the treble. Less noise, but dull music.
+[show ink2] The better idea. Make the treble louder before you transmit. Then make it quieter again in the receiver. The music comes back as it was. But the noise joined later, so it only gets quieter.
+
+# preblk | Pre-emphasis and de-emphasis
+[show m,b1,b2,sm,b3,b4,out,nz; hl b1; pt b1] So we have one filter at the transmitter, the pre-emphasis.
+[hl b4; pt b4] And one at the receiver, the de-emphasis.
+[hl; show f1; pt f1] One must be the inverse of the other, so that the message isn't distorted.
+[show f2; pt f2] And the improvement is the old noise power over the new one. Two W cubed, over three times this integral.
+[pt off; show ink1] It's the same as wrapping a glass in paper before you send it, and unwrapping it at home. The glass is the same. But the paper took the damage.
+
+# preex | Example: how much do we gain?
+[show q; pt q] Let's solve the example. The pre-emphasis filter is one plus j f over {f naught|f₀}. {f naught|f₀} is two point one kilohertz, and W is fifteen.
+[show a1; pt a1] The first question is easy. The de-emphasis is one over that. A simple {R C|RC} low pass filter.
+[show a2; pt a2] For the second one, put it into the integral. f squared, over one plus f over {f naught|f₀} squared.
+[show a3; pt a3] The result is this formula, with x equal to W over {f naught|f₀}.
+[show a4; pt a4] x is seven point one four. And the improvement is twenty one point three. Or thirteen decibels.
+[pt off; show ink1] Thirteen decibels, for one resistor and one capacitor on each side. That's probably the best deal in the entire course.
+[show ink2] One warning that isn't on the slide. Louder treble also means more deviation, so in practice you give a bit of it back.
+
+# recap | Recap
+[show r1] To wrap up. A discriminator turns frequency into amplitude, with a slope, and an envelope detector.
+[show r2] The phase locked loop follows the signal, and its control voltage is the message.
+[show r3] The noise at the output is a parabola, and the figure of merit is three halves of beta squared.
+[show r4] It works only above the threshold. And pre-emphasis gives you another thirteen decibels.
+[show nx] That's the end of analog modulation. In chapter five, we go digital.
+[show ink1,ul] For practice. An {F M|FM} link has a beta of three. Find the figure of merit in decibels, and compare it with the best {/ˈeɪ/ M|AM}. You should get eleven point three, and sixteen point one. See you next time.

@@ -1,0 +1,138 @@
+# title | Welcome
+[show kicker,big] Welcome back to chapter three. Last time we saw that conventional {/ˈeɪ/ M|AM} spends at least two thirds of its power on a carrier that says nothing.
+[show sub] Today, we fire the carrier. The result is called double sideband, suppressed carrier.
+[show note] We're following Professor Mohamed {/hɛlˈaʊiz/|Helaoui's} slides, with a computer generated voice.
+
+# plan | Plan
+[show p1; pt p1] First, the signal itself, in time and in frequency. Good news, you've already seen it.
+[show p2; pt p2] Then a beautiful circuit that makes it, the ring modulator. Four diodes.
+[show p3; pt p3] Then the receiver, coherent detection. It's simple on paper, and it has one very sensitive spot.
+[show p4; pt p4] And last, the Costas receiver, which takes care of that sensitive spot by itself.
+[pt off; show ink1] If you only remember one thing from today, remember this. In a coherent receiver, the phase is everything.
+
+# dsb | The DSB-SC signal
+[show f1] Here it is. The message times the carrier. It's the product modulation that we rejected last time.
+[show w1; pt w1] The message, in blue, is the envelope with its sign.
+[show w2; pt w2] And the wave flips at every zero crossing of the message.
+[show n1; pt off] No plus one any more. So when the message is silent, the transmitter is silent too. You don't pay for the truck when there's no cargo.
+[show n2] But the envelope is now the absolute value of the message, so the cheap diode receiver is out. That's the deal we're making.
+
+# spec | Spectrum of DSB-SC
+[show s1; pt s1] In frequency, it's one line of work. A message times a cosine. The spectrum moves to plus and minus {f c|f_c}, each copy with a factor of {/ˈeɪ/ c over two|A_c/2}.
+[show a1,m1; pt m1] The message, with bandwidth W.
+[show a2,m2; pt m2] And the modulated signal. Compare it with last time. What's missing?
+[show gone; pt gone] The tall line at {f c|f_c}. There's no separate carrier. That's exactly what suppressed carrier means.
+[show bw; pt bw] The bandwidth is still two W. We solved the power problem, and not the bandwidth problem.
+
+# procon | The balance
+[show h,r1] Let's compare the two. Power efficiency. In conventional {/ˈeɪ/ M|AM}, at most one third for a tone. Here, one hundred percent. Everything that we send is sidebands.
+[show r2] Bandwidth, the same. Two W.
+[show r3] Receiver. An envelope detector before, and now something that has to know the phase of the carrier.
+[show ink1; pause 2] Let me ask you this. To get the same sideband power as {/ˈeɪ/ M|AM} with one hundred percent modulation, how much total power does this transmitter need?
+[show ink2] One third. A thirty kilowatt transmitter becomes a ten kilowatt transmitter, and the message arrives just as strong.
+
+# ex | Example: single tone
+[show q; pause 3] The example from the slides. A tone at {f m|f_m}, a carrier at {f c|f_c}. Find the signal in time, and in frequency. Try it. It's shorter than last time.
+[show s1; pt s1] In time, just multiply. {/ˈeɪ/ c, /ˈeɪ/ m|A_c A_m}, times cosine, times cosine.
+[show s2; pt s2] For the spectrum, use the product of cosines. The sum frequency, and the difference frequency. And nothing at {f c|f_c}.
+[show ax,i1; pt i1] So on the positive side, there are two lines, each with a weight of {/ˈeɪ/ c /ˈeɪ/ m over four|A_c A_m/4}. And two more on the negative side.
+[pt off; show ink1] Here's a nice check. If you add these two cosines, you get beats, like two guitar strings that are almost in tune. That's the envelope going up and down.
+
+# ring | The ring modulator
+[show t1,t2] How do we build a multiplier? One of the most useful circuits is the ring modulator. There's a transformer at the input, and a transformer at the output.
+[show d; pt d] In the middle, four diodes. If you follow the arrows, from {/ˈeɪ/|a} to b, from b to c, from c to d, and from d back to {/ˈeɪ/|a}, they all point in the same direction around a ring. That's where the name comes from.
+[show c; pt c] The carrier is applied between the centre taps of the two transformers. It's a strong square wave, and it decides which diodes {/kəndˈʌkt/|conduct}. The message is too weak to have an opinion.
+
+# ringpos | Two states
+[show l1,s1; pt l1] When the carrier is positive, the two horizontal diodes {/kəndˈʌkt/|conduct}. {/ˈeɪ/|A} is connected to b, and c to d. The message goes straight through. The output is plus m.
+[show l2,s2; pt l2] When the carrier is negative, the two crossed diodes {/kəndˈʌkt/|conduct}. Now {/ˈeɪ/|A} is connected to d, and c to b. The wires are swapped, so the output is minus m.
+[pt off; show f] So the output is m when the carrier is positive, and minus m when it's negative. That's a multiplication by a square wave of plus and minus one.
+[show ink1] It's a switch that turns the wires around, millions of times per second. The slide calls it a commutator.
+
+# ringsig | The signals
+[show l1,w1; pt l1] Let's look at the waves. The message.
+[show l2,w2; pt l2] The square wave carrier.
+[show l3,w3; pt l3] And the output, which jumps between plus m and minus m.
+[pt off; show f1] The Fourier series of the square wave is four over pi, times a cosine at {f c|f_c}, minus one third of a cosine at three {f c|f_c}, plus one fifth at five {f c|f_c}, and so on.
+[show ink1] No constant term this time, because the square wave has an average of zero. That's why neither the message nor the carrier leaks into the output. This circuit is called double balanced, and that's its best quality.
+
+# ringspec | Cleaning up again
+[show f1; pt f1] So in frequency, every term of the series brings its own copy of the message. The first ones have a factor of two over pi.
+[show ax,sp; pt sp] A big copy at {f c|f_c}, one third of the size at three {f c|f_c}, and so on.
+[show lp; pt lp] We keep the one at {f c|f_c}, and filter out the rest. Since all the unwanted copies are above, a low pass filter is enough.
+[pt off; show ink1] And that works as long as the copies don't touch, so {f c|f_c} has to be larger than W. In practice it's much, much larger.
+
+# coh | Coherent detection
+[show in,b1,b2,out] Now the receiver. How do we get m back? The answer is almost funny. Multiply by the carrier again.
+[show lo; pt lo] We make a cosine in the receiver, with a local oscillator.
+[show b1; hl b1; pt b1] Multiply it with the received signal.
+[hl b2; pt b2] And apply a low pass filter.
+[hl; pt off; show ink1] Why does it work? Cosine times cosine is cosine squared. And cosine squared is never negative. So the flips of the transmitter are flipped back.
+[show ink2] The word coherent means that this cosine must have the same frequency, and the same phase, as the carrier in the transmitter. For now, assume that it does.
+
+# cohspec | Coherent detection in frequency
+[show a1,m1; pt m1] The same thing in frequency. This is what arrives, two copies around plus and minus {f c|f_c}.
+[show a2; pt m2] Multiplying by a cosine shifts everything up and down by {f c|f_c}.
+[show m2; pt m2] The copy at plus {f c|f_c} moves down to zero. The copy at minus {f c|f_c} moves up to zero. They land on top of each other, and they add.
+[show m3; pt m3] And the leftovers go to plus and minus two {f c|f_c}.
+[show lp; pt lp] The low pass filter keeps the middle, and that's our message.
+[pt off; show ink1] But look carefully at the word add. It is only true when the two copies arrive with the same phase. If they arrive with opposite phases, they cancel. That's the sensitive spot.
+
+# phase | What if the phase is wrong?
+[show s0; pt s0] So let's be honest, and give the local oscillator a phase error, phi.
+[show s1; pt s1] Multiply. The product of two cosines gives a difference, which is cosine of phi, and a sum, which sits at two {f c|f_c}.
+[show s2; pt s2] The filter removes the sum. What's left is the message, multiplied by a constant. And the constant contains cosine of phi.
+[pt off; show ink1] Interesting. There's no distortion. The shape of the message is perfect. Only the size depends on phi. So is it a problem?
+
+# phase2 | How bad is it?
+[show ax,w] Here's cosine of phi.
+[show p0; pt p0] No phase error, maximum output.
+[show p1; pt p1] Thirty degrees, eighty seven percent. You wouldn't even notice.
+[show p2; pt p2] Sixty degrees, and half of the amplitude is gone.
+[show p3; pt p3] And at ninety degrees, zero. The transmitter is on, the antenna is fine, every circuit works, and there's silence. This is called the quadrature null.
+[pt off; show ink1] And in real life phi is not constant. You move by a quarter of a wavelength, and it changes by ninety degrees. So the sound fades in and out.
+[show ink2] So synchronization is critical. One correction to the slide here. It says synchronization in phase and amplitude, but what matters is phase and frequency. The amplitude of the local carrier only changes the volume.
+
+# freqerr | And a frequency error?
+[show s1; pt s1] What about frequency? If the local oscillator is off by delta f, then phi grows with time. The output is the message, times a slow cosine.
+[show ax,w; pt w] It looks like this. The message is modulated a second time, by the error. The volume goes up and down, and the sign flips.
+[pt off; show ink1] Let's see how accurate we need to be. A carrier of one gigahertz, and a cheap crystal with an error of one part per million. What's delta f?
+[show ink2] One kilohertz. One part in a million, and the audio is destroyed. So nobody can solve this by buying a better crystal. The receiver has to measure the phase, and correct it, all the time.
+
+# costasidea | The idea behind Costas
+[show p1; pt p1] So how can the receiver know its own phase error? If you only look at one output, cosine of phi times m, and it gets weaker, you can't tell why. Is the phase wrong, or did the speaker just get quiet?
+[show p2; pt p2] The idea is to use a second receiver, with its oscillator shifted by ninety degrees. Its output is sine of phi, times m.
+[show ax,v; pt v] Think of it as an arrow. The first receiver sees the horizontal part, and the second one sees the vertical part.
+[show ink1; pt off] When everything is aligned, the second output is zero. So the second receiver isn't there to listen. It's there to complain. Whenever it hears something, the phase is wrong.
+
+# costas | The Costas receiver
+[show in,i1,i2,io; pt i1] Here's the whole machine. On top, the in phase channel, or I channel. A multiplier, and a low pass filter. When it's locked, this is our message.
+[show q1,q2,qo; pt q1] At the bottom, the quadrature channel, or Q channel. The same thing.
+[show vco,ps; pt ps] One oscillator feeds both. But on the way to the bottom, it's shifted by ninety degrees.
+[show pd; pt pd] The phase discriminator compares the two outputs. It works out the direction of the error.
+[show fb; pt vco] And it sends a control voltage to the oscillator, which speeds up or slows down a little, until the error is gone.
+[pt off; show ink1] It's a feedback loop. Like steering a car. You don't calculate the perfect angle of the wheel. You look at the lane, and you keep correcting.
+
+# disc | Inside the phase discriminator
+[show s1; pt s1] Let's open the discriminator. First, multiply the two outputs. Cosine phi times sine phi is one half of sine of two phi. And m times m is m squared.
+[show s2; pt s2] That square is the clever part. The message is positive and negative all the time, but m squared is never negative. So the sign of the message can't confuse us.
+[show s3; pt s3] Second, average over time. The average of m squared is just the power of the message, {P m|P_m}, a positive constant.
+[show s4; pt s4] So the control voltage is a positive number, times sine of two phi. For small errors, it has the same sign as phi.
+[pt off; show ink1] And that's all the oscillator needs to know. Which way, and roughly how much.
+
+# vco | How the loop corrects itself
+[show ax,w; pt w] Here's the control voltage against the phase error.
+[show r1; pt r1] If phi is positive, the voltage is positive, and the oscillator reduces its phase. We move to the left, towards zero.
+[show r2; pt r2] If phi is negative, the voltage is negative, and the phase {/ɪnkɹˈiːsᵻz/|increases}. We move to the right, towards zero.
+[show z; pt z] So zero is a stable point. Push the system away, and it comes back, like a ball in a bowl.
+[pt off; show ink1; pause 3] Now, one for the good students. Look at the curve again. Is there another stable point?
+[show z2; pt z2] Yes. At one hundred and eighty degrees. The loop is perfectly happy there too, but the output is minus m.
+[pt off; show ink2] For voice, your ear can't hear the difference. For data, every one becomes a zero, and every zero becomes a one. So digital systems send a known pattern, and check.
+
+# recap | Recap
+[show r1] Let's collect. Double sideband suppressed carrier is simply the message times the carrier. No wasted power, but still two W of bandwidth.
+[show r2] The ring modulator makes it, by swapping two wires.
+[show r3] Coherent detection multiplies by the carrier again, and the output is proportional to cosine of phi.
+[show r4] And the Costas receiver keeps phi at zero, with a second channel and a feedback loop.
+[show nx] The power is fixed. Next, we go after the bandwidth. If the two sidebands say the same thing, why do we send both?
+[show ink1,ul] Before then, try this. The phase error is forty five degrees. How many decibels of output power do you lose? You should get three. See you next time.

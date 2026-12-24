@@ -1,0 +1,151 @@
+# title | Welcome
+[show kicker,big] Hello again, and welcome to the second half of chapter two. Today the chapter finally earns its name. We are doing filters.
+[show sub] We'll build the perfect filter on paper, discover that nobody in the universe can build it, and then see what engineers do instead.
+[show note] This follows Professor Mohamed {/hɛlˈaʊiz/|Helaoui's} slides, and I'm still a computer generated voice.
+
+# plan | Plan
+[show p1; pt p1] First, what a filter is, and the four types. Low pass, high pass, band pass, and band stop.
+[show p2; pt p2] Then the ideal low pass filter, in frequency and in time.
+[show p3; pt p3] Then practical filters. Butterworth, Chebyshev, and elliptic. Three names, three different compromises.
+[show p4; pt p4] And finally, where filters appear in a communication system. Including one that nobody designed, the wireless channel itself.
+[pt off; show ink1] Keep one formula next to you from last time. No distortion means flat amplitude, and linear phase. We'll use it as our ruler all day.
+
+# def | What is a filter?
+[show x,b,y] A filter is a system that is selective in frequency. Some frequencies of the input pass, and the others are attenuated.
+[show an] A coffee filter does the same job. You decide what goes through and what stays behind, by size. Here we decide by frequency.
+[show u1; pt u1] In communications we use filters in three ways. As frequency selective devices, to choose the band we want.
+[show u2; pt u2] As shaping devices. We change the shape of a pulse on purpose, so that it travels better through the channel.
+[show u3; pt u3] And as cleaning devices, to remove unwanted signals, and leave a clean output.
+[pt off; show ink1] Your slides treat every filter as a linear time invariant system. So everything from last time applies. An impulse response in time, a frequency response in frequency, and the output spectrum is the product {X of f, times H of f|X(f)·H(f)}.
+
+# lowhigh | Low-pass and high-pass
+[show h1,g1; pt h1] The four ideal types. Low pass. It keeps the low frequencies, and removes the high ones. The gain is one between minus B and B, and zero elsewhere.
+[show e1; pt e1] As a formula, that's a rectangle of width two B, {rect of f over two B|rect(f/2B)}.
+[show ink1; pt off] Careful here, because this one costs marks. The picture has a width of two B, but the bandwidth is B. We only count positive frequencies. The negative side is a mirror image, not extra bandwidth.
+[show h2,g2; pt h2] High pass is the opposite. It keeps the high frequencies and removes the low ones.
+[show e2; pt e2] So the formula is one minus the rectangle. Whatever the low pass filter throws away, the high pass filter keeps.
+
+# band | Band-pass and band-stop
+[show h1,g1; pt h1] Band pass. Only a certain band goes through, around a centre frequency {f c|f_c}.
+[show e1; pt e1] Two rectangles, one at plus {f c|f_c}, one at minus {f c|f_c}. And now look at the width. The bandwidth is two B, because the entire rectangle sits on the positive side.
+[show ink1; pt off] So the same rectangle counts as B when it sits at zero, and as two B when you move it up to {f c|f_c}. Shifting a baseband signal to a carrier doubles its bandwidth. Remember that when we get to amplitude modulation.
+[show h2,g2; pt h2] And band stop. Everything passes, except one band.
+[show e2; pt e2] One minus the band pass filter. This is what you use to kill one annoying signal. For example, the hum from the power line at sixty hertz.
+
+# quiz | Which filter?
+[show q1,q2,q3; pause 4] Quick check. Three jobs, and you choose the filter. One, choose a single radio station out of the whole {F M|FM} band. Two, keep voice, but remove the hiss at high frequencies. Three, remove sixty hertz hum from a recording.
+[show a1] The radio station is a band pass filter.
+[show a2] Removing the hiss is a low pass filter.
+[show a3] And the hum is a band stop filter. When the band is very narrow, people call it a notch.
+
+# ideal | The ideal low-pass filter
+[show f1; pt f1] Let's look closer at the ideal low pass filter. {H of f|H(f)} is a rectangle, times e to the minus j two pi f {t nought|t₀}.
+[show a1,m1; pt m1] The amplitude is flat inside the band.
+[show a2,m2; pt m2] And the phase is a straight line inside the band. The slope is set by the delay {t nought|t₀}.
+[pt off; show ink1] Take out the ruler. Flat amplitude, check. Linear phase, check. So inside the useful band there is no distortion at all, and outside, everything is gone. It's perfect.
+[show q; pause 2] So the question on your slide is, can we build it? What do you think?
+
+# impulse | Its impulse response
+[show s0] To answer, we go to the time domain. What does this filter do when we hit it with an impulse?
+[show s1; pt s1] Take the inverse Fourier transform. The rectangle limits the integral to the band from minus B to B, and the two exponentials combine into t minus {t nought|t₀}.
+[show s2; pt s2] The result is two B, times {sink|sinc} of two B times t minus {t nought|t₀}. A pulse in time gave us a {sink|sinc} in frequency, so of course a pulse in frequency gives a {sink|sinc} in time. That's duality.
+[show ax,w; pt pk] Here is the picture. The peak has a height of two B, and it comes at {t nought|t₀}. So {t nought|t₀} is simply the delay of the filter.
+[show wd; pt wd] The main lobe has a width of one over B. A narrow filter reacts slowly. It's the same time and bandwidth trade as before.
+
+# causal | Why nobody can build it
+[show ax,w] Now look very carefully at the left side of this graph.
+[show im,im2; pt im] The impulse arrives at time zero.
+[show neg; pt neg] But the output has already started. These ripples appear before the impulse has arrived. The filter is reacting to something that hasn't happened yet.
+[show f1; pt off] {h of t|h(t)} is not zero for t less than zero. A system like that is called non causal, and you can't realize it in hardware.
+[show ink1] If you ever manage to build one, please don't use it for filtering. Use it for the stock market.
+[show ink2] And it doesn't help to make {t nought|t₀} larger. The {sink|sinc} goes on forever in both directions, so there is always a tail before zero. But the tail gets smaller. And that's our way out.
+
+# trunc | Truncate the sinc
+[show l1,ax1,w1] Practical filters are designed in two steps. The first is the approximation step. Far from {t nought|t₀}, the {sink|sinc} is very small. So, let's cut the tail.
+[show cut; pt cut] We throw away everything before zero, and here I also cut the same length on the right side. What's left is causal. We can build it.
+[show l2,ax2,id,w2; pt w2] And what did it cost? This is the true frequency response of the truncated filter. The dashed line is the ideal one.
+[show n1; pt n1] First, it's not flat any more. There are ripples.
+[show n2; pt n2] Second, the edge is not sharp. Between passing and stopping there is now a transition region.
+[show n3; pt off] Your slides add a third effect. The phase is no longer linear. That happens when the cut is not symmetric, or when you realize the filter with an analog circuit. With my symmetric cut, the phase stays linear, which is one reason why digital filters like this are so popular.
+
+# longer | The price is delay
+[show l1,a1,id1,w1] Can we do better? Yes. Wait longer. Here {t nought|t₀} is one over B.
+[show l2,a2,id2,w2] And here I made {t nought|t₀} four times longer, so that much more of the {sink|sinc} survives the cut.
+[show n1; pt n1] The edge is far steeper. But every signal that goes through is now four times later.
+[show n2; pt n2] And look at the ripple near the edge. It moved closer to the edge, but it did not get smaller. That's the Gibbs phenomenon, and it's why real designs fade the {sink|sinc} out gently, instead of cutting it with a knife.
+[pt off; show ink1] So this is the first law of filters. Sharper means longer. If somebody sells you a very sharp filter with no delay, keep your wallet closed.
+[show step2] The second step is called realization. You take this approximate response and implement it with a physical device. A circuit with coils and capacitors, a piece of ceramic, or a few lines of code.
+
+# limits | Limitations of practical filters
+[show r1; pt r1] So every practical filter has three limitations. Number one, a large delay, because a good approximation needs a large {t nought|t₀}.
+[show r2; pt r2] Number two, amplitude distortion, caused by ripples in the pass band.
+[show r3; pt r3] Number three, group delay distortion, caused by a phase that is not linear.
+[show gd; pt gd] Group delay is the slope of the phase, with a minus sign, divided by two pi. If the phase is a straight line, the slope is constant, and every frequency waits the same time. If the phase bends, some frequencies arrive late.
+[pt off; show ink1] Filter design is the art of choosing which of these three hurts you the least.
+
+# butter | Butterworth
+[show ax,w; pt w] Now the three famous families. I drew all of them with the same order, four, so the comparison is fair. This is Butterworth.
+[show n1; pt n1] It's flat in the pass band. In fact, it's as flat as mathematically possible. So the desired signal is hardly distorted.
+[show n2; pt n2] But the roll off is gradual. At one and a half times the cut off frequency, the attenuation is only about fourteen decibels.
+[pt off; show ink1] So it is gentle to your signal, and also gentle to the interference. That's the problem. A strong unwanted signal, just next to yours, will leak through.
+
+# cheby | Chebyshev
+[show ax,wb,w; pt w] Chebyshev, type one. The gray dashed line is the Butterworth from before.
+[show n1; pt n1] This one ripples in the pass band. Here the ripple is one decibel.
+[show n2; pt n2] In exchange, it falls faster. At one and a half times the cut off, we now have about twenty two decibels.
+[pt off; show ink1] So we accept a little distortion of the desired signal, and we get a better rejection of the unwanted ones. Same number of components, different compromise.
+
+# ellip | Elliptic
+[show ax,wb,wc,w; pt w] And elliptic. It ripples in the pass band, and also in the stop band.
+[show n1; pt n1] But look at how steep it is. At one and a half times the cut off, about thirty eight decibels. No other filter of the same order is steeper.
+[show n2; pt n2] In the stop band, it comes back up a little, and stays at a floor. Here I designed it for forty decibels.
+[pt off; show ink1] What's the catch? Ripples again, and a phase that is strongly nonlinear, especially near the edge. So the signal is distorted, but the rejection is very good.
+
+# choose | Which one do I use?
+[show h1,h2,h3,h4] Here is the whole story in one table. Pass band, roll off, phase, and rejection.
+[show r1; pt r1] Butterworth. Flat, gradual, the phase bends only a little, and the rejection is modest.
+[show r2; pt r2] Chebyshev. Ripples, fast, and good rejection.
+[show r3; pt r3] Elliptic. Ripples on both sides, the fastest, the worst phase, and very good rejection.
+[pt off; show q; pause 3] Exam style question. There's a strong interferer very close to your channel, and your receiver can correct some distortion afterwards. Which one do you choose?
+[show a] Elliptic. The interferer would destroy the signal forever, while a known distortion can be equalized. And if there's nobody near you, take Butterworth, and enjoy the quiet.
+
+# apps | Filters in the system
+[show t1; pt t1] Where do these filters live? In the transmitter, we use them to select. We remove the image, the unwanted sideband, and the harmonics that our own circuits create. That way we don't pollute somebody else's channel.
+[show t2; pt t2] And we use them to shape. The famous one is the raised cosine filter, which reduces the interference between one symbol and the next. We'll meet it in chapter five.
+[show r1; pt r1] In the receiver, we clean. The antenna picks up everything, from every band, and most of it isn't for us.
+[show r2; pt r2] And we select again, against images and harmonics.
+[show c1; pt c1] And then there's the channel. It is frequency selective, so mathematically it is also a filter. We didn't ask for it, and we can't throw it away. All we can do is to model it, and equalize it.
+
+# multi | The wireless channel as a filter
+[show tx,rx] Let's take that last idea seriously. A transmitter, a receiver, and air between them.
+[show d1; pt d1] The signal takes the direct path.
+[show d2; pt d2] But it also bounces off a building, and arrives a second time. A bit later, and usually weaker.
+[show f1; pt f1] So what's the impulse response? Send one impulse, and you get two. The first one at zero, the second one at tau.
+[show t1; pt t1] Tau is the difference in propagation time between the two paths. If tau is zero point two microseconds, the second path is sixty metres longer.
+[show t2; pt t2] And alpha, e to the j phi, tells you how the second path differs in strength and in phase.
+[pt off; show ink1] You know this effect from your own ears. It's an echo.
+
+# multi2 | Its frequency response
+[show s1; pt s1] To get the frequency response, we transform. The first impulse becomes one. The second becomes alpha e to the j phi, times e to the minus j two pi f tau. Time shifting, again.
+[show c1,p1,ang; pt c1] Here's a nice way to see it. The direct path is a fixed arrow of length one. The second path is a short arrow, attached to its tip, and it rotates as the frequency changes.
+[show b1; pt b1] When the two arrows point in the same direction, they add. The gain is one plus alpha.
+[show b2; pt b2] When they point in opposite directions, they cancel, and the gain is one minus alpha.
+[pt off; show ink1] And the short arrow completes one full turn every time the frequency grows by one over tau. So the response has to be periodic in frequency.
+
+# multi3 | Example
+[show q] Now the example from your slide. Alpha is zero point two, phi is one hundred and eighty degrees, and tau is zero point two microseconds.
+[show ax,w; pt w] This is the amplitude, from zero to five megahertz.
+[show p1; pt p1] At zero, the arrows are opposite, because phi is one hundred and eighty degrees. One minus zero point two. Zero point eight.
+[show p2; pt p2] At two and a half megahertz, the short arrow has done half a turn. Now they add. One point two.
+[show p3; pt p3] And at five megahertz, one over tau, it's back to zero point eight.
+[pt off; show ink1; pause 3] Before I stop, one question for you. What if the reflection is as strong as the direct path, so alpha is one?
+[show w2,ink2] Then the gain goes from two, all the way down to zero. Some frequencies disappear completely. This is called a deep fade. It's why your phone can lose the signal, and then get it back when you take one step to the side.
+
+# recap | Recap
+[show r1] Let's collect. There are four ideal filters, and the low pass is the parent of all of them.
+[show r2] The ideal one has a {sink|sinc} as impulse response. It starts before zero, so it's not causal, and not realizable.
+[show r3] Practical filters approximate it, and pay with delay, ripple, or phase distortion.
+[show r4] Butterworth is flat, Chebyshev is faster, elliptic is the steepest.
+[show r5] And the channel itself is a filter, which is why receivers need an equalizer.
+[show nx] That's the end of chapter two. Next is amplitude modulation, where we finally put a message on a carrier.
+[show ink1,ul] Something to try. Take the two path channel, with alpha equal to one half and phi equal to zero, and sketch the amplitude by hand, using only the arrows. If you know where the maximum and the minimum are, you're ready. See you in chapter three.

@@ -1,0 +1,153 @@
+# title | Welcome
+[show kicker,big] Welcome back to {E N E L, four seventy one|ENEL 471}. This is chapter two, and the chapter is called filters.
+[show sub] But before we can talk about filters, we need the language that filters speak, and that language is frequency. So part one is the Fourier transform, and what linear systems do to signals.
+[show note] As always, this follows Professor Mohamed {/hɛlˈaʊiz/|Helaoui's} slides, read by a computer generated voice.
+
+# plan | Plan
+[show p1; pt p1] Here is the plan. First, the transform itself. What it means, and how to compute it for three signals that you will meet every single week.
+[show p2; pt p2] Second, its properties. Linearity, frequency shifting, and convolution. These three do almost all the work in this course.
+[show p3; pt p3] And third, systems. What a system does to a signal, and what it takes to pass a signal without distorting it.
+[pt off; show ink1] If you took signals and transforms, a lot of this will be review. Don't skip it. In that course the Fourier transform was the subject. In this course it's the tool, and you need it to be automatic.
+
+# why | Why frequency?
+[show l1,w1; pt l1] Look at this signal. It's a mess, right? If I asked you what is inside it, you could stare at it for an hour.
+[show l2,s1; pt l2] Now look at the same signal in the frequency domain. Two lines. It's simply a slow wave plus a faster, smaller one. The information was always there. We just looked from a better angle.
+[show ink1; pt off] It's like hearing a chord on a piano. Your ear doesn't hear one complicated vibration. It hears three separate notes. Your ear is doing a kind of Fourier transform.
+[show ink2] And neither picture is more true than the other. Same signal, two views. In time, you see when things happen. In frequency, you see how fast they vary.
+
+# def | Definition
+[show d0] Let {g of t|g(t)} be a deterministic signal, a function of time.
+[show f1; pt f1] The Fourier transform is this integral. Take the signal, multiply it by e to the minus j two pi f t, and add everything up over all time.
+[show ink1; pt off] Read it as a question. How much of the frequency f is inside {g of t|g(t)}? The exponential is a probe, spinning at frequency f. If the signal contains that rhythm, the integral builds up. If not, it cancels out.
+[show f2; pt f2] The inverse transform goes back. The same idea, with a plus sign in the exponent, and we integrate over frequency. Your slide writes capital F inside this integral, but it should be the same capital G.
+[show pair; pt pair] Because we can go both ways without losing anything, we call it a Fourier transform pair, and we write it with this double arrow.
+[pt off; show ink2] Units. Time t is in seconds, so f is in hertz. We use f here and not omega, so there is no annoying one over two pi in front of the inverse. Enjoy that.
+
+# rect | Example 1: rectangular pulse
+[show q,ax,w] Example one. A rectangular pulse. Height {/ˈɛks nˈɔːt/|X₀}, from minus T over two to plus T over two. This is the most important signal in digital communication, because it's what one bit looks like.
+[show s1; pt s1] Step one. Outside the pulse the signal is zero, so the limits of the integral shrink to plus and minus T over two, and {/ˈɛks nˈɔːt/|X₀} comes out.
+[show s2; pt s2] Step two. Integrate the exponential. You divide by minus j two pi f, and evaluate at the two ends.
+[show s3; pt s3] Step three. Euler's formula. The difference of the two exponentials gives a sine, and we get {/ˈɛks nˈɔːt/|X₀}, times the sine of pi f T, over pi f.
+[show s4; pt s4] Now multiply the top and the bottom by T. We get T {/ˈɛks nˈɔːt/|X₀}, times sine of pi f T over pi f T. Sine of something over the same something. That's the {sink|sinc} function.
+[pt off; show ink1] A warning about notation. Some people put the pi inside the definition of {sink|sinc}, and some don't. This slide writes it explicitly. The table at the end of the slides hides it. In these videos, {sink|sinc} of x means sine of pi x over pi x.
+
+# rectview | Reading the sinc
+[show l1,a1,w1] Let's look at the result, because the picture is worth more than the formula. On the left, the pulse in time. On the right, its spectrum.
+[show pk; pt pk] The peak is at zero frequency, and it equals T times {/ˈɛks nˈɔːt/|X₀}. That's just the area of the pulse. Makes sense. At f equals zero, the probe doesn't spin, so the integral is simply the area.
+[show z1; pt z1] And the first zero is at one over T. After that you get smaller and smaller side lobes, with zeros at every multiple of one over T.
+[pt off; show ink1; pause 2] Now a question for you. If I make the pulse half as long, what happens to the spectrum?
+[show l2,a2,w2] It gets twice as wide. Short in time means wide in frequency. The first zero moves out to two over T.
+[show ink2] Remember this one for life. If you want to send bits faster, each pulse must be shorter, so you need more bandwidth. That's not a law made by governments. It's the Fourier transform.
+
+# impulse | Example 2: unit impulse
+[show q,ax,im] Example two. A unit impulse at time {t nought|t₀}. Infinitely short, with an area of one. What is its transform?
+[show s1; pt s1] We put it into the integral. The delta is zero everywhere except at {t nought|t₀}, so it picks out the value of the exponential at that single instant. This is called the sifting property.
+[show s2; pt s2] And the answer is e to the minus j two pi {t nought|t₀} f. No calculus was harmed.
+[show m1; pt m1] Look at the magnitude. It is one, for every frequency. Flat, forever. The shortest possible signal has the widest possible spectrum. It's the pulse story, taken to the limit.
+[show m2; pt m2] And the phase is a straight line, with a slope set by the delay. Keep an eye on that. A delay in time is a straight line phase in frequency. We will need it before the end of this lecture.
+
+# cexp | Example 3: complex exponential
+[show q; pause 1] Example three. Prove that the complex exponential, e to the j two pi {f nought|f₀} t, transforms into a single impulse at {f nought|f₀}. The slides leave this one to you, so let's do it together.
+[show bad; pt bad] If you attack it directly, you get an integral of a pure oscillation over infinite time, and it does not converge in the ordinary sense. You will get stuck.
+[show ink1; pt off] So use a trick. Go backwards. We think we know the answer, so start from the answer, and check that the inverse transform gives us the signal.
+[show s1; pt s1] Take the impulse at {f nought|f₀}, and put it inside the inverse integral.
+[show s2; pt s2] The delta sifts out the exponential at f equal to {f nought|f₀}. We get e to the j two pi {f nought|f₀} t. Which is exactly our signal.
+[show s3; pt off] And since the transform is reversible, the pair is proven. One frequency in time, one line in the spectrum. As it should be.
+
+# linear | Linearity
+[show f1] Now the properties. Linearity first. If you scale two signals and add them, their transforms are scaled and added in the same way.
+[show ink1] It sounds boring, but it's the reason that we can break a complicated signal into easy pieces, transform each piece, and put them back together.
+[show ink2] What is not allowed is to do this with products. The transform of a product is not the product of the transforms. We'll see what it is in a minute.
+
+# cos | Example 4: cosine and sine
+[show q; pause 2] Let's use linearity right away. Example four. Find the transforms of a cosine and a sine. Try it before I do it. You have everything you need.
+[show c1; pt c1] Euler tells us that a cosine is one half of two exponentials. One at plus {f nought|f₀}, and one at minus {f nought|f₀}.
+[show c2; pt c2] We just proved that each exponential is an impulse. So by linearity, the cosine is two impulses, each with a weight of one half.
+[show ac,ic; pt off] Here it is. One line at plus {f nought|f₀}, one at minus {f nought|f₀}.
+[show s1; pt s1] The sine is the same story, but Euler has a minus sign and a factor of one over two j.
+[show s2; pt s2] So the two impulses have opposite signs, and they are imaginary.
+[pt off; show ink1] People ask me, what does a negative frequency mean? Think of two arrows that rotate in opposite directions. Their sum always stays on the real axis. That's a real signal, and you need both arrows to build it. So every real signal has both sides.
+
+# shift | Frequency shifting
+[show f1] The second property is the one that makes wireless possible. Frequency shifting. Multiply a signal by e to the j two pi {f nought|f₀} t, and the whole spectrum moves by {f nought|f₀}.
+[show in,mx,lo,out; pt mx] In a block diagram, it is one multiplier. The signal comes in on the left, and the carrier comes in from below.
+[show a1,h1; pt h1] Here is the spectrum of x, around zero.
+[show a2,h2; pt h2] And here it is after the multiplier. The same shape, moved to {f nought|f₀}. Nothing about the message has changed.
+[pt off; show ink1] That is the up conversion block from chapter one. We drew it as a box, and now you know what is inside. To come back down, you multiply by the exponential with the minus sign.
+[show ink2; pause 2] Here is something to think about. In a real circuit you can't multiply by a complex exponential. You multiply by a cosine. How many copies of the spectrum do you get then?
+[show ink3] Two. One goes up, one goes down, and each has half the amplitude. Chapter three is built on that sentence.
+
+# conv | Convolution
+[show f1; pt f1] Third property, convolution. A convolution in time becomes a multiplication in frequency.
+[show f2; pt f2] And the reverse. A multiplication in time becomes a convolution in frequency.
+[show t1; pt off] Why is it so useful? Because every linear time invariant system performs a convolution. In the time domain, the output is the input convolved with the impulse response.
+[show t2] Convolution is a slow, painful integral. In the frequency domain, the same thing is one multiplication, for each frequency.
+[show path] So we often take the detour. Transform the input, multiply by {H of f|H(f)}, and transform back. It looks longer, but it's much easier.
+[show ink1] It's the same trick as logarithms. We turned a multiplication into an addition. Here we turn a convolution into a multiplication.
+
+# ex5 | Example 5: system response
+[show q,sys] Example five puts it all together. The system has the impulse response {rect of t over two|rect(t/2)}. That's a pulse of height one, from minus one to plus one second.
+[show q2; pause 3] The input is a cosine at {f nought|f₀}. What comes out? Pause here and try it. Don't convolve anything.
+[show s1; pt s1] First, the frequency response. The width is T equals two, the height is one. So from example one, {H of f|H(f)} equals two {sink|sinc} of two f.
+[show s2; pt s2] The input is two impulses, at plus and minus {f nought|f₀}.
+[show s3; pt s3] Multiply. An impulse only cares about the value right where it sits. And since {H of f|H(f)} is even, both get the same factor, two {sink|sinc} of two {f nought|f₀}.
+[show s4,r1; pt s4] Go back to time. The output is a cosine at the same frequency, multiplied by that number.
+[pt off; show ink1] This is true for every linear time invariant system. A sinusoid comes in, a sinusoid comes out, at the same frequency. Only the amplitude and the phase can change.
+
+# ex5b | Example 5, with numbers
+[show ax,c] Let's put some numbers in, because I want you to feel it. This is the gain of our system, two {sink|sinc} of two f.
+[show p1,t1; pt p1] A slow input, zero point one hertz. The gain is one point eight seven. It goes through almost at the maximum, which is two.
+[show p2,t2; pt p2] At a quarter of a hertz, the gain is one point two seven.
+[show p3,t3; pt p3] And at half a hertz, the gain is zero. Nothing comes out at all!
+[pt off; show ink1] Why? The system averages the input over a window of two seconds. At half a hertz, one period is exactly two seconds. The average of a cosine over a full period is zero.
+[show ink2] Slow signals pass, and fast signals get weaker. Do you see what we just built? This is a low pass filter. Not a great one, but a filter. That's where this chapter is going.
+
+# props | Table of properties
+[show c1] Your slides have a table with thirteen properties. You don't need to memorize it, but you need to know what's in it. The first group moves and stretches things. Linearity, time scaling, duality, time shifting, frequency shifting.
+[show ink1] We already saw time scaling, when the short pulse got a wide spectrum. And duality explains why everything looks the same in both directions. A pulse gives a {sink|sinc}, and a {sink|sinc} gives a pulse.
+[show c2] The second group is about areas and calculus. The area under {g of t|g(t)} is the spectrum at zero. A derivative in time is a multiplication by j two pi f, so it boosts the high frequencies. Integration does the opposite.
+[show c3] And the last group. Conjugation, multiplication, convolution, and Rayleigh's energy theorem. You can measure energy in time or in frequency, and you get the same number.
+
+# pairs | Table of pairs
+[show h] And here are the pairs worth knowing by heart. I picked eight from the table on your slides.
+[show r1; pt r1] Pulse and {sink|sinc}, in both directions. We met the first one today, and we'll meet the second one when we build an ideal filter.
+[show r2; pt r2] Impulse and constant, also in both directions. An impulse contains every frequency. A constant contains only one, zero.
+[show r3; pt r3] Cosine and sine, our two pairs of impulses.
+[show r4; pt r4] And two from the more exotic side of the table. One over pi t, which gives minus j times the sign of f. That's the Hilbert transform, and it comes back when we do single sideband. And a train of impulses gives another train of impulses, which is the heart of sampling, in chapter five.
+[pt off; show ink1] Everything else, you look up. Engineers are paid to know which row to use, and not to recite the table.
+
+# lti | Linear time-invariant systems
+[show q] On to systems. We always assume that they are linear and time invariant, {L T I|LTI} for short. There are two ways to describe such a system completely.
+[show t1,b1; pt t1] In time, by the impulse response, {h of t|h(t)}. That's the output when you hit the system with an impulse. Like clapping your hands once in a church, and listening to the echo.
+[show t2,b2; pt t2] In frequency, by the frequency response, {H of f|H(f)}, also called the transfer function. It tells you what happens to each frequency.
+[pt off; show ink1] And they are a Fourier transform pair, so if you know one, you know the other one. Which one should you use? Whichever makes the problem easier.
+
+# distless | Distortionless transmission
+[show q,a1,x] Now the question that matters for communications. When can we say that a system did not distort our signal?
+[show y1; pt off] We don't demand that the output is identical. It may be smaller or larger, and it may arrive late. When you talk to somebody on the phone, the voice is weaker and slightly delayed, and you don't call that distortion. The shape is the same.
+[show f1; pt f1] So here is the definition. {y of t|y(t)} equals k times {x of t minus t d|x(t − t_d)}. If k is less than one, we have a loss. If it is greater than one, a gain.
+[show f2; pt f2] Transform both sides. The delay becomes an exponential with a straight line phase. Remember example two?
+[show f3; pt f3] Divide by {X of f|X(f)}, and there it is. A distortionless system has {H of f|H(f)} equal to k, times e to the minus j two pi f {t d|t_d}.
+[show ul] Learn this one. It's short, and everything in the filter part of the chapter is measured against it.
+
+# twodist | Two kinds of distortion
+[show a1,m1; pt m1] In a picture. The amplitude must be flat. Every frequency gets the same gain.
+[show a2,m2; pt m2] And the phase must be a straight line through zero. Every frequency gets the same delay.
+[show r1; pt r1] Break the first rule and you get amplitude distortion. Some frequencies are stronger than others, and the shape changes.
+[show r2; pt r2] Break the second rule and you get phase distortion. The frequency components arrive with different delays. Imagine an orchestra where the violins are half a second late. Every note is correct, and it still sounds terrible.
+[pt off; show ink1] Students often think that a flat phase would be the ideal. No. Zero phase is only the special case with no delay. What you want is a linear phase, a constant slope.
+
+# demo | Distortion you can see
+[show l0,w0] Let me show it to you. This is a simple signal, a wave plus its third harmonic with one third of the amplitude.
+[show l1,w1; pt l1] Here is the distortionless output. Smaller, and later, but it's the same shape.
+[show l2,w2; pt l2] Here, amplitude distortion. The third harmonic was cut to a quarter of its size, and the flat tops have become round.
+[show l3,w3; pt l3] And here the amplitudes are perfect, but the harmonic has the wrong phase. The strength of every frequency is exactly right, and look at the shape.
+[pt off; show ink1] So when somebody tells you that a filter has a nice, flat amplitude, your next question should be, and what about the phase?
+
+# recap | Recap
+[show r1] Let's collect what we have. The Fourier transform is reversible, and it shows us the same signal from another angle.
+[show r2] Short in time is wide in frequency, and the opposite.
+[show r3] Multiplying by an exponential shifts the spectrum. Convolution in time is multiplication in frequency.
+[show r4] And a system without distortion has a flat amplitude, and a linear phase.
+[show nx] Next time we use all of this to build filters. We'll meet the ideal low pass filter, we'll see why nobody can build it, and what engineers do about it.
+[show ink1,ul] To practise, take the pulse from example one, delay it by T over two so that it starts at zero, and find its transform. If you use time shifting, it takes one line. See you next time.

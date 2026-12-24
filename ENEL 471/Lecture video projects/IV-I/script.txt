@@ -1,0 +1,121 @@
+# title | Welcome
+[show kicker,big] Welcome to chapter four, angle modulation. This is where frequency modulation lives, the {F M|FM} on your car radio.
+[show sub] In this first part, we learn what it means to put a message into an angle.
+[show note] The slides are by Professor Mohamed {/hɛlˈaʊiz/|Helaoui}, and the voice you hear is computer generated.
+
+# plan | Plan
+[show p1; pt p1] First, the angle itself, and one idea that everything depends on. The instantaneous frequency.
+[show p2; pt p2] Then the two ways to do it. Phase modulation and frequency modulation. They're much closer relatives than you'd expect.
+[show p3; pt p3] Then two examples, one with a ramp, and one with a sine wave.
+[show p4; pt p4] And at the end, the properties. The power, and the zero crossings.
+[pt off; show ink1] The later parts of this chapter are about bandwidth, generation, and demodulation. Today is all about understanding the signal.
+
+# why | Why touch the angle?
+[show a1,w1; pt w1] In chapter three, we put the message into the height of the carrier. But what does noise do? It adds to the signal, so it changes the height too. Noise writes in exactly the same place where we wrote our message.
+[pt off; show a2,w2; pt w2] So here's another idea. Leave the height alone. Make the carrier faster and slower instead.
+[pt off; show ink1] It's like sending a message with a drum. In amplitude modulation, you hit it harder or softer. In angle modulation, you always hit with the same force, but you change the rhythm. In a noisy room, rhythm survives much better.
+[show ink2] It isn't free, of course. You can probably guess what we'll pay with. Bandwidth. That's the story of part two.
+
+# define | Angle modulation
+[show m,b,s,c; hl b; pt b] Here's the block. A message goes in, a carrier goes in, and out comes {/ˈeɪ/ c|A_c}, times the cosine of an angle.
+[hl; show f1; pt f1] The amplitude is constant. The angle, {theta i of t|θ_i(t)}, is a function of the message.
+[pt off; show ink1] That's the full definition of angle modulation. What's left is to say which function.
+
+# angle | The carrier as a rotating arrow
+[show o,v; pt v] Think of the carrier as an arrow that rotates. The cosine is its shadow on the horizontal axis.
+[show ax,l; pt l] Without a message, the angle grows at a constant rate. Two pi {f c|f_c} t. A straight line.
+[show q; pt q] With a message, the arrow sometimes runs ahead, and sometimes falls behind. The line gets curved. And the message is hidden in that curve.
+[pt off; show ink1] A constant phase only moves the line up or down. That's like setting your watch five minutes ahead. It still runs at the right speed.
+
+# inst | Instantaneous frequency
+[show f1; pt f1] So how fast is it at this very moment? The speed is the slope of the angle. Divide by two pi, because one turn is two pi radians, and you get the instantaneous frequency, in hertz.
+[pt off; show ink1] It's exactly your car's speedometer. The angle is the distance, and the frequency is the speed. The average speed of the trip doesn't tell you what the needle shows right now.
+[show q1; pause 2; pt q1] Try one. The angle is two pi times one thousand t, plus five times the sine of two pi one hundred t. What's the instantaneous frequency?
+[show a1; pt a1] Take the derivative. The first term gives one thousand. The second gives five, times one hundred, times the cosine. So it swings between five hundred and fifteen hundred hertz.
+
+# trap | A very common mistake
+[show q; pt q] Now a trap, and even good students fall into it. Say the frequency depends on time. Can we just write two pi, f of t, times t?
+[show w1; pt w1] Let's test it. Take a frequency that grows. {f c|f_c} plus {/ˈeɪ/|a} times t. Put it in, and you get {f c|f_c} t, plus {/ˈeɪ/|a} t squared.
+[show w2; pt w2] And now measure with the speedometer. The derivative gives {f c|f_c} plus two {/ˈeɪ/|a} t. Twice the change that we wanted. Wrong.
+[pt off; show r; pt r] The right way is to integrate. Distance is the integral of speed. So the angle is two pi, times the integral of the frequency.
+[pt off; show ink1] Speed times time only works if the speed is constant. You've known that since high school, but with Greek letters it's easy to forget.
+
+# pm | Phase modulation
+[show f1; pt f1] The first choice. Phase modulation. Add the message directly to the angle. Two pi {f c|f_c} t, plus {k p|k_p} times m.
+[show f2; pt f2] So here's the signal. {k p|k_p} is the phase sensitivity, in radians per volt. It says how far one volt turns the arrow.
+[show f3; pt f3] And the speedometer? The derivative gives {f c|f_c}, plus {k p|k_p} over two pi, times the derivative of the message.
+[pt off; show ink1] So the phase follows the message, and the frequency follows its slope. If the message is constant, even if it's a large constant, the frequency goes back to {f c|f_c}.
+[show ink2] A small remark. On your slide, the angle is missing the t after {f c|f_c}. It's a typing error, please add it.
+
+# fm | Frequency modulation
+[show f1; pt f1] The second choice. Frequency modulation. Now the frequency follows the message directly. {f c|f_c} plus {k f|k_f} times m.
+[show f2; pt f2] {k f|k_f} is the frequency sensitivity, in hertz per volt. One volt moves the frequency by {k f|k_f} hertz.
+[show f3; pt f3] And for the angle we integrate, as we've just learned. Two pi {f c|f_c} t, plus two pi {k f|k_f}, times the integral of the message.
+[show f4; pt f4] So this is the {F M|FM} signal.
+[pt off; show ink1] Here, a constant message gives a constant shift in frequency. Good for remembering. In {F M|FM}, the pitch follows the message. In {P M|PM}, the pitch follows the slope of the message.
+
+# link | Two sides of one coin
+[show a1,a2,a3,a4; pt a2] Compare the two formulas. If you integrate the message first, and then use a phase modulator, what comes out? {F M|FM}.
+[show b1,b2,b3,b4; pt b2] And if you differentiate the message first, and then use a frequency modulator, you get {P M|PM}.
+[pt off; show ink1] So once we understand one of them, we understand both. This is why the rest of the chapter talks only about {F M|FM}. These two block diagrams are my addition, but they come straight from the formulas.
+
+# sine | Example: a sine wave
+[show a1,m; pt m] Let's look at the pictures. This is the message, a sine wave.
+[show a2,f; pt f] The {F M|FM} signal. It's fastest where the message is highest, and slowest where the message is lowest. You can see the message with your own eyes.
+[show a3,p; pt p] And the {P M|PM} signal. It's fastest where the slope is largest. That's where the message goes up through zero.
+[pt off; show ink1; pause 2] Here's a question. I give you only one of these signals, and nothing else. Can you tell me if it's {F M|FM} or {P M|PM}?
+[show ink2] You can't. The derivative of a sine is a cosine, so both look the same, just shifted in time. You need to see the message to know.
+
+# ramp1 | Example: a ramp, with PM
+[show m,q; pt m] Now the first example from the slides. The message is zero until t equals zero, and then it's a ramp. m equals t. The carrier has an amplitude of ten, and a frequency of one kilohertz.
+[show q1; pt q1] First, phase modulation, with {k p|k_p} equal to pi over two, times one thousand, radians per volt.
+[pt off; pause 2] Find the instantaneous frequency before you draw anything. It's a good habit.
+[show a1; pt a1] The angle. Two pi times one thousand t, plus pi over two times one thousand t. Put it together, and it's two pi, times twelve hundred fifty t.
+[show ax,s; pt s] So the frequency jumps from one thousand to twelve hundred fifty hertz, and stays there. The ramp has a constant slope, so the frequency is constant.
+
+# ramp2 | Example: a ramp, with FM
+[show q1; pt q1] Now {F M|FM}, with {k f|k_f} equal to one million hertz per volt.
+[show a1; pt a1] The frequency follows the ramp. One thousand, plus ten to the six times t. After one millisecond, it's already two kilohertz. After two milliseconds, three.
+[show a2; pt a2] For the angle, integrate. One thousand t, plus five hundred thousand t squared.
+[show ax,s; pt s] And there's the drawing. The waves get closer and closer. We call that a chirp. Birds do it, and so do radars.
+[pt off; show ink1] One small check. In the first two milliseconds, the average frequency is two kilohertz. So we need four complete cycles. Count them.
+
+# zeros | Zero crossings
+[show ax1,s1,d1; pt d1] The third question is about the zero crossings. In the {P M|PM} case with the ramp, they're regular after zero. One every zero point four milliseconds.
+[show ax2,s2,d2; pt d2] In the {F M|FM} case, they get closer and closer.
+[pt off; show ink1] In general, the zero crossings of an angle modulated signal aren't regular. And that's not a defect. That's where the message is.
+[show ink2] In {/ˈeɪ/ M|AM} it's the opposite. The crossings are perfectly regular, and the message is in the height. So a receiver that only measures the time between zero crossings can recover {F M|FM}. Keep that in mind, we'll build one.
+
+# power | Transmitted power
+[show f1; pt f1] The last question was about power. The amplitude never changes, so the average power is {/ˈeɪ/ c|A_c} squared over two. With an amplitude of ten, that's fifty watts, in one ohm.
+[show f2; pt f2] And that's true for {P M|PM} and for {F M|FM}, for any message, and any sensitivity.
+[show b1,b2; pt b1] Compare with {/ˈeɪ/ M|AM}, where the power goes up with the message.
+[pt off; show ink1] So what happens to the carrier power if you modulate harder? It has to move. The energy goes from the carrier into the sidebands, and the sum stays the same. In part two, we'll see that the carrier can even disappear completely.
+
+# amp | A gift for the power amplifier
+[show ax,c; pt c] This constant amplitude is a big gift. Here's a typical power amplifier. Output against input. It's linear at the beginning, and then it saturates.
+[show z1; pt z1] With {/ˈeɪ/ M|AM}, you must stay in the linear part, or the envelope gets distorted. But there, the amplifier wastes most of its energy as heat.
+[show z2; pt z2] With {F M|FM}, you can push it into saturation. The top gets clipped, but who cares? Nothing was written there. And in saturation, the amplifier is at its best efficiency.
+[pt off; show ink1] It's one reason why your battery lasts longer with constant envelope signals. The second generation of mobile phones was designed around this idea. That's also not in your slides, but it's worth knowing.
+
+# radio | Numbers from an FM station
+[show q; pt q] Let's feel the size of these things. An {F M|FM} station at one hundred megahertz moves its frequency by at most seventy five kilohertz, up and down.
+[show q2; pause 2; pt q2] If the loudest message is one volt, what's {k f|k_f}? And how large is the change, in percent?
+[show a1; pt a1] {k f|k_f} is seventy five kilohertz per volt.
+[show a2; pt a2] And the change is seventy five thousand, divided by one hundred million. Less than a tenth of a percent.
+[pt off; show ink1] So all the pictures in this lecture are hugely exaggerated. On a real oscilloscope, an {F M|FM} signal looks like a perfectly boring cosine.
+
+# compare | Side by side
+[show h,r1] Let's put them side by side. In {P M|PM}, the phase follows the message. In {F M|FM}, it follows the integral.
+[show r2] The instantaneous frequency. The derivative of the message in {P M|PM}, and the message itself in {F M|FM}.
+[show r3] The sensitivity. Radians per volt, and hertz per volt.
+[show r4] The amplitude. Constant, for both.
+[show ink1] If you ever feel lost in a problem, write down {theta i|θ_i} first. Then take the derivative. Those two lines solve most of the exam questions on this topic.
+
+# recap | Recap
+[show r1] To wrap up. The amplitude is constant, and the message is in the angle.
+[show r2] The instantaneous frequency is the derivative of the angle, divided by two pi.
+[show r3] Phase modulation adds the message to the phase. Frequency modulation adds it to the frequency, so the phase gets the integral.
+[show r4] The power is {/ˈeɪ/ c|A_c} squared over two, always. And the information is in the zero crossings.
+[show nx] Next time, the spectrum of {F M|FM}. It needs some new functions, but the pictures are beautiful.
+[show ink1,ul] For practice. Take a message that's a square wave, and sketch {F M|FM} and {P M|PM}. One of them has two frequencies. The other one has jumps in phase. Which is which? See you next time.

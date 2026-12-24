@@ -1,0 +1,188 @@
+# title | Welcome
+[show kicker,big] Welcome to chapter five. From today, we go digital.
+[show sub] We take a smooth signal, turn it into numbers and pulses, send them through noise, and ask one question. How often do we get a bit wrong?
+[show note] The slides are by Professor Mohamed {/hɛlˈaʊiz/|Helaoui}, and the voice is computer generated.
+
+# plan | Plan
+[show p1; pt p1] First, a review of sampling. How to turn a signal into numbers, and back again.
+[show p2; pt p2] Second, pulse amplitude modulation. That's the simplest way to send those numbers.
+[show p3; pt p3] Third, how to recover the message from the pulses.
+[show p4; pt p4] And fourth, noise. The matched filter, the decision, and the bit error rate.
+[pt off; show ink1] It's called baseband, because there's no carrier yet. The carrier comes in chapter six.
+
+# why | Why go digital?
+[show ax1,s1; pt s1] Why do we want digital at all? Think of an analog signal on a long cable. Every amplifier makes the signal bigger, but the noise too. It only gets worse.
+[show ax2,s2; pt s2] Now a digital signal, with only two levels. It's noisy too.
+[pt off; show ink1; pause 2] But can you still read the bits?
+[show ax3,s3; pt s3] Of course. And so can a machine. It decides, one or zero, and sends out a clean new copy. The noise is gone, not just smaller.
+[pt off; show ink2] As long as every decision is right. So at the end of today, we calculate how often it's wrong.
+
+# samp | Sampling
+[show in,b,out; pt b] The first step is sampling. We keep the value of the signal only at certain moments, and forget everything in between.
+[show ax,g; pt g] Here's a signal, {g of t|g(t)}.
+[show s; pt s] And here are the samples, one every {T s|T_s} seconds. {T s|T_s} is the sampling period. One over {T s|T_s} is the sampling rate, {f s|f_s}.
+[pt off; show ink1] It's like a movie. You don't see motion. You see twenty four still pictures every second.
+
+# sampf | Sampling as a formula
+[show f1; pt f1] In mathematics, we multiply the signal by a train of impulses. One impulse at every multiple of {T s|T_s}.
+[show f2; pt f2] The impulse is zero everywhere else, so only the values at {n T s|nT_s} survive.
+[show f3; pt f3] And if we write these values in a list, we have a discrete signal, g of n. That's what a computer can store.
+[pt off; show ink1] But didn't we throw away almost everything? Between two samples, the signal could do what it likes. Or could it? For the answer, we need the spectrum.
+
+# specs | What sampling does to the spectrum
+[show a1,h1; pt h1] Here's the spectrum of the signal. It ends at B.
+[show a2,h2; pt h2] A multiplication in time is a convolution in frequency. And the transform of an impulse train is again an impulse train, with a distance of {f s|f_s}.
+[show a3,h3; pt h3] So the result is copies. The same spectrum, again and again, around every multiple of {f s|f_s}.
+[show f1; pt f1] And that's this formula. A sum of shifted copies, multiplied by {f s|f_s}.
+[pt off; show ink1] Look at the middle one. The original is still there, complete. Nothing was lost.
+
+# alias | When the copies overlap
+[show a1,h1; pt h1] This is a good sampling rate. There's a gap between the copies.
+[show gap; pt gap] The first copy starts at {f s minus B|f_s − B}. The original ends at B. So we need {f s minus B|f_s − B} to be larger than B.
+[show f1; pt f1] And there it is. {f s|f_s} must be larger than two B.
+[show a2,h2; pt h2] And here we sample too slowly. The copies overlap and add up. Nobody can separate them again.
+[pt off; show ink1] That's called aliasing. And be careful. It's not noise that you can filter out later. The damage is permanent.
+
+# aliast | Aliasing in the time domain
+[show ax,g; pt g] What does it look like in time? Here's a tone of five kilohertz.
+[show s; pt s] We sample it at eight kilohertz. That's too slow, because we would need more than ten.
+[show l; pt l] And now look. A tone of three kilohertz goes through exactly the same points. The computer can't know which one it was.
+[pt off; show ink1] Eight minus five is three. The wrong tone is the alias.
+[show ink2] You know this from movies. The wheels of a car seem to turn slowly backwards. Twenty four pictures per second is too slow for a wheel.
+
+# shannon | The sampling theorem
+[show f1; pt f1] So this is Shannon's sampling theorem. If a signal has no frequencies above B, then its samples describe it completely, as long as {f s|f_s} is larger than two B.
+[show f2; pt f2] Two B is called the Nyquist rate.
+[show e1; pt e1] The telephone. Voice up to three point four kilohertz, sampled at eight.
+[show e2; pt e2] Music on a {C D|CD}. Up to twenty kilohertz, sampled at forty four point one.
+[pt off; show ink1; pause 2] Why not exactly two times B? Why do both of them take a bit more?
+[show ink2] Because the gap gives room for a real filter. And before sampling, there's always a low pass filter, the anti-aliasing filter, that really removes everything above B.
+
+# recon | Back to the smooth signal
+[show a1,h1; pt h1] Now the way back. We have the samples, and we want the smooth signal. In the frequency domain, it's very easy.
+[show lp; pt lp] Put a low pass filter around the original, with a height of {T s|T_s}, and throw away the copies.
+[show f1; pt f1] {G of f|G(f)} is {G s|G_s} times the filter. That's all.
+[pt off; show ink1] It needs a gain of {T s|T_s}, because sampling multiplied the spectrum by {f s|f_s}.
+
+# interp | Interpolation in time
+[show f1; pt f1] And in time? The rectangle becomes a {sink|sinc}. So each sample is replaced by a {sink|sinc} function, with the height of the sample.
+[show ax,c; pt c] Here they are. Seven samples, seven {sink|sinc} functions.
+[show s; pt s] And the sum of them is the smooth curve.
+[pt off; show ink1] Look at one sampling point. All the other {sink|sinc} functions are zero there. So nobody disturbs the neighbour. Remember this idea, it comes back when you design pulses.
+[show ink2] On the slides, there's a two in the {sink|sinc}. With our definition from chapter two, it's simply {f s|f_s} times t. Check it yourself. At t equal to {T s|T_s}, it must be zero.
+
+# pam | Pulse amplitude modulation
+[show ax,g; pt g] Next, how do we send the samples? We can't send impulses. An impulse is infinitely high and infinitely short. No circuit can do that.
+[show s; pt s] So we use a pulse with a real width. Its height is the sample. This is pulse amplitude modulation, or {P /ˈeɪ/ M|PAM}.
+[show w; pt w] There are two times, don't mix them up. {T s|T_s} is the distance between the pulses. And capital T is the width of one pulse.
+[pt off; show ink1] Is this digital? Not yet. The heights can still have any value. To get bits, we also have to round the heights to a few levels. In the second half, we'll have only two levels.
+
+# pamt | PAM as a filter
+[show f1; pt f1] We can write {P /ˈeɪ/ M|PAM} as a sum. Each sample, times a rectangle {h of t|h(t)}, shifted to its place.
+[show i,b,o; pt b] And here's a nice way to see it. Take the impulses from before, and send them through a filter with the impulse response h. Every impulse becomes a rectangle.
+[show f2; pt f2] So {P /ˈeɪ/ M|PAM} is the sampled signal, convolved with h.
+[pt off; show ink1] It's also called sample and hold. Take a value, and hold it for a while. Every digital to analog converter does this.
+
+# pamf | The spectrum of PAM
+[show f1; pt f1] A convolution in time is a product in frequency. So we take the copies, and multiply them by {H of f|H(f)}.
+[show f2; pt f2] The transform of a rectangle is a {sink|sinc}. T times {sink|sinc} of f T, and a phase.
+[show f3; pt f3] The phase is just a delay of {T over two|T/2}. The pulse starts at zero, so its middle is late by half its width. A delay is harmless.
+[pt off; show ink1] But the {sink|sinc} isn't flat. And that's a problem.
+
+# apert | The aperture effect
+[show a1,h1; pt h1] Here are the copies.
+[show sn; pt sn] And here's the {sink|sinc}, on top of them.
+[show a2,h2; pt h2] And this is the product. The far copies become small, that's nice. But the original in the middle is bent. Its high frequencies are lower than before.
+[pt off; show ink1] This is called the aperture effect. The same thing happens in a camera. If the shutter stays open for too long, the fast movements become blurred.
+
+# apnum | How bad is it?
+[show f1; pt f1] Let's calculate the worst case. The highest possible frequency is {f s over two|f_s/2}. And the pulse is as wide as possible, T equal to {T s|T_s}.
+[show f2; pt f2] Then f T is one half. {sink|sinc} of one half is zero point six four. That's minus three point nine decibels. You can hear that.
+[show f3; pt f3] And with narrow pulses, a tenth of {T s|T_s}, it's zero point nine nine six. Nobody can hear that.
+[pt off; show ink1; pause 2] So why don't we always use narrow pulses?
+[show ink2] Because a narrow pulse has little energy. And when we get to the noise, energy is everything.
+
+# eq | Recovering the message
+[show i,b1,b2,o; hl b1; pt b1] So here's the receiver. First the reconstruction filter. It removes the copies.
+[hl b2; pt b2] And then an equalizer. It repairs the bent spectrum.
+[hl; show f1; pt f1] Its gain is one over the {sink|sinc}. Where the {sink|sinc} is low, the equalizer is high.
+[show ax,c1,c2; pt c2] Here in the picture, for wide pulses. Blue is the damage. Green is the repair.
+[show c3; pt c3] And the product is flat, up to the end of the message.
+[pt off; show ink1] Only up to there. The {sink|sinc} goes to zero further out, and one over zero is infinite. So a real equalizer works only inside the message band, and that's all we need.
+
+# rx | One pulse in noise
+[show i,sm,nz,b,sw,o; pt b] Now to the main part of this chapter, the noise. We send one pulse, {g of t|g(t)}. The channel adds white noise. Then comes a filter h, and at the time T, we take one sample.
+[show f1; pt f1] At the output, we have the filtered pulse, plus filtered noise.
+[pt off; show ink1] And here's a big change in thinking. In analog, we wanted the waveform to look nice. Now we don't care about the shape at all. We only need one good number, at one moment.
+[show f2; pt f2] So we want this ratio to be as large as possible. The power of the pulse at the time T, over the average noise power.
+
+# match | The matched filter
+[show ink1; pause 2] Which filter is the best? A narrow one lets in little noise, but it destroys the pulse. A wide one keeps the pulse, but it lets in everything.
+[show f1; pt f1] The answer is surprisingly beautiful. The best filter has the shape of the pulse itself. Reversed in time, and shifted by T.
+[show a1,g1; pt g1] Here's an example with a strange pulse.
+[show a2,g2; pt g2] And here's its filter. A mirror image. That's why it's called a matched filter.
+[pt off; show ink2] Think of a key and a lock. The filter fits this pulse better than any other shape.
+
+# corr | Why it works
+[show f1; pt f1] Put this filter into the convolution. At the time T, the two reversals cancel, and we get the pulse times itself, integrated.
+[show f2; pt f2] g squared, integrated, is the energy. So the output is k times {E g|E_g}.
+[pt off; show ink1] In words. Every moment of the received signal gets a weight. Where the pulse is strong, we listen carefully. Where the pulse is weak, there's mostly noise, so we listen less.
+[show ink2] It's what you do in a loud party. You already know what your friend's voice sounds like, so you can pick it out.
+
+# rect | Example: a rectangular pulse
+[show a1,g1; pt g1] The most important example. A rectangle with a height of {/ˈeɪ/|A}, and a length of T.
+[show a2,g2; pt g2] Reversed and shifted, a rectangle is still a rectangle. So the matched filter is the same shape.
+[show a3,g3; pt g3] Rectangle with rectangle gives a triangle. And the peak is exactly at the time T, with a height of {k /ˈeɪ/ squared T|k·A²·T}.
+[pt off; show ink1] So sample at T, not before, and not after. And what does a filter with a rectangular response do? It integrates over the last T seconds. The matched filter here is just an averaging machine.
+
+# sim | Watching it work
+[show a1,n1; pt n1] I simulated it. Here's a pulse, one, buried in noise. Would you trust any single point of this curve?
+[show a2,n2; pt n2] And here's the output of the integrator. The noise is sometimes plus and sometimes minus, so it cancels. The pulse always pushes in the same direction, so it grows.
+[show d; pt d] And at the end, we have a clear answer.
+[pt off; show ink1] That's why energy counts. Longer pulses give the integrator more time.
+
+# snr | The best possible SNR
+[show f1; pt f1] Now the result. The noise power after the filter is {N naught over two|N₀/2}, times k squared, times {E g|E_g}.
+[show f2; pt f2] The signal is k {E g|E_g}, squared.
+[show f3; pt f3] Divide. The k cancels, one {E g|E_g} cancels, and we have two {E g|E_g} over {N naught|N₀}.
+[pt off; show ink1] The slide has {E g|E_g} squared in the noise power. That's a small typo. With the square, the result would have no energy in it at all.
+[show ink2] And now look at the result. It doesn't depend on the shape of the pulse. Tall and short, or low and long. Only the energy counts.
+
+# bin | Sending bits
+[show f1; pt f1] Now we send bits. For a one, we send plus {/ˈeɪ/|A}. For a zero, minus {/ˈeɪ/|A}. Each for one bit time, {T b|T_b}.
+[show i,sm,nz,b1,sw,b2,o; pt b1] The receiver is the matched filter, and a sampler at the end of each bit.
+[hl b2; pt b2] And then a decision device. It compares the sample with a threshold, lambda.
+[hl; pt off; show ink1; pause 2] Where would you put the threshold?
+[show ink2] In the middle, at zero. The two levels are symmetric. If ones and zeros are equally likely, that's the best choice.
+
+# err | Two kinds of errors
+[show ax,g1,g0; pt g1] Here's what we get at the sampler. If we sent a one, the values are around plus one. If we sent a zero, around minus one. And the noise makes a bell curve around each.
+[show th; pt th] The threshold is here in the middle.
+[show t0; pt t0] And here's the problem. This red tail belongs to the zero, but it's on the side of the one. We sent a zero, and the noise turned it into a one.
+[show t1; pt t1] And this green tail is the opposite. We sent a one, and the receiver says zero.
+[pt off; show ink1] So signal to noise ratio isn't the final measure anymore. The final measure is, what's the probability of landing on the wrong side?
+
+# ber | The bit error rate
+[show f1; pt f1] The area of the tail is given by the Q function. The probability of error is Q of the square root of two {E b|E_b} over {N naught|N₀}. We'll derive it in chapter six.
+[show f2; pt f2] {E b|E_b} is the energy of one bit. So everything depends on this single ratio, {E b over N naught|E_b/N₀}.
+[show ax,c; pt c] And this is the famous waterfall curve. The energy is on the horizontal axis, in decibels. The error rate is on the vertical axis, and it's logarithmic.
+[show d1; pt d1] At four decibels, one bit in eighty is wrong. Useless.
+[show d2; pt d2] And at nine point six, one bit in a hundred thousand.
+[pt off; show ink1] Look at how steep it is. In analog, one more decibel sounds slightly better. Here, one more decibel can mean ten times fewer errors.
+
+# exber | Example: a one megabit link
+[show q; pt q] Let's use it. One megabit per second, with half a volt, and {N naught|N₀} is fifty nanojoules, for a one ohm resistor.
+[show a1; pt a1] The energy of one bit is {/ˈeɪ/|A} squared times {T b|T_b}. One quarter times one microsecond. That's a quarter of a microjoule.
+[show a2; pt a2] Divide by {N naught|N₀}. The ratio is five, or seven decibels.
+[show a3; pt a3] And Q of the square root of ten is seven point eight times ten to the minus four. That's about eight hundred wrong bits per second.
+[pt off; show ink1; pause 3] Now your boss wants two megabits, with the same voltage. What happens?
+[show a4; pt a4] Each bit is only half as long, so it has half the energy. And the error rate jumps to one point three percent. Sixteen times worse.
+[pt off; show ink2] So there's no free speed. If you go faster, you need more power.
+
+# recap | Recap
+[show r1] To wrap up. Sample faster than two B, and nothing is lost.
+[show r2] {P /ˈeɪ/ M|PAM} sends each sample as a pulse. The width bends the spectrum, and an equalizer repairs it.
+[show r3] The matched filter has the shape of the pulse, and it gives two E over {N naught|N₀}.
+[show r4] And the bit error rate depends only on {E b over N naught|E_b/N₀}.
+[show nx] In chapter six, we put the bits on a carrier, and we compare different ways to do it.
+[show ink1,ul] For practice. A seven kilohertz tone is sampled at ten kilohertz. Which frequency do you hear after reconstruction? You should get three kilohertz. See you next time.

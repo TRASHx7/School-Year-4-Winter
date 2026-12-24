@@ -1,0 +1,153 @@
+# title | Welcome
+[show kicker,big] Welcome to the last part of the amplitude modulation chapter. Up to now, our channels were perfectly quiet. Today, we turn on the noise.
+[show sub] We want one number for each receiver, that tells us how well it survives.
+[show note] As always, the slides are by Professor Mohamed {/hɛlˈaʊiz/|Helaoui}, and the voice is computer generated.
+
+# plan | Plan
+[show p1; pt p1] First, how do we describe something that's random? You can't write a formula for tomorrow's noise. But you can say a lot about its habits.
+[show p2; pt p2] Second, the noise that gets through a band pass filter. It looks a lot like a modulated signal, and that's very handy.
+[show p3; pt p3] Third, the signal to noise ratio, and the figure of merit.
+[show p4; pt p4] And then the match. Double sideband with a coherent receiver, against conventional {/ˈeɪ/ M|AM} with an envelope detector.
+[pt off; show ink1] Let me tell you the result now. One of them loses by at least a factor of three.
+
+# noise | What is noise?
+[show ax,w; pt w] Noise is an undesired, random wave that adds itself to your signal. You'll find it in every resistor, in every amplifier, and it comes in through the antenna too.
+[pt off; show d] You can't predict the next value. But look at how often each value appears.
+[show hist; pt hist] I turned the graph on its side, and counted. Small values are common, and large ones are rare. You get the famous bell curve.
+[pt off; show ink1] Why always this curve? Because noise is the sum of billions of tiny independent pushes from electrons. And when you add up many independent random things, you end up with a Gaussian. Roll ten dice many times, and the total does the same.
+
+# gauss | Three numbers
+[show f1; pt f1] Here's the formula for the Gaussian probability density. It looks busy, but only two numbers control it.
+[show ax,g; pt g] m, the mean, tells you where the centre is.
+[show s; pt s] And sigma, the standard deviation, tells you how wide it is.
+[show f2; pt f2] The square of sigma is the variance. The average of n squared, minus the square of the average.
+[pt off; show ink1; pause 2] A question for you. Our noise has a mean of zero. What does the variance represent, physically?
+[show ink2] It's the average of n squared. That's the power. So for zero mean noise, variance and power are the same thing. Keep that one for the exam.
+
+# auto | Autocorrelation
+[show f1; pt f1] The bell curve doesn't say how fast the noise moves. For that, we need the autocorrelation. Take the noise now, and the noise a time tau later. Multiply, and average.
+[show a1,w1; pt w1] Look at this slow noise. If it's high now, it's probably still high a moment later. So the product is positive on average. Strong correlation.
+[show a2,w2; pt w2] This one is fast. A moment later, it has forgotten everything, and the average is zero.
+[pt off; show f2; pt f2] In radio, we almost always assume that the statistics don't change with time. Then the correlation depends only on tau. And we can replace the average over many experiments by an average over time, of one long recording.
+[pt off; show ink1] Strictly speaking, these are two properties. Stationary for the first, and ergodic for the second. The slide puts both under ergodic, and that's fine, because ergodic noise is also stationary.
+
+# psd | Power spectral density
+[show f1; pt f1] Now the bridge to frequency. Take the Fourier transform of the autocorrelation, and you get the power spectral density. It tells you how much noise power there is in every hertz.
+[show f2; pt f2] And the inverse transform brings you back.
+[show f3; pt f3] Now put tau equal to zero. On the left you have the average of n squared, the power. On the right, the integral of the density.
+[pt off; show ax,h,ar; pt ar] So the total noise power is simply the area under this curve. That's the only thing we need today. For each filter, find the area.
+
+# white | White noise
+[show a1,s1; pt s1] The most important case is white noise. Its density is flat, the same at all frequencies, and the value is {n naught over two|n₀/2}.
+[show f1] White, as in white light, which contains all the colours.
+[show a2,s2; pt s2] The autocorrelation is a delta function. Even the smallest moment later, the noise has forgotten everything.
+[pt off; show ink1; pause 2] But something's strange here. What's the total power of white noise? The area under a flat line that never ends?
+[show ink2] Infinite. So real white noise can't exist. But every receiver has a filter, and inside the band of the filter, the noise is as good as flat. So we use it anyway.
+[show ink3] And why the one half? Because half of the power is counted at negative frequencies. For a band of B hertz, you count both sides, and you get {n naught B|n₀B}.
+
+# model | The receiver model
+[show in,sum,nz] Here's the model for all our receivers. The modulated signal arrives, and the channel adds white Gaussian noise, w of t.
+[show bpf; hl bpf; pt bpf] Then a band pass filter, centred at {f c|f_c}, exactly as wide as the signal.
+[show dem,out,rx; hl dem; pt dem] Then the demodulator, and we listen.
+[hl; pt off; show ink1] Why the filter? The signal lives in its small band, but the noise is everywhere. Think of a noisy party. The filter closes all the doors, except the one to the room where your friend is speaking.
+[show ink2] But the noise in that room stays with you. No filter can remove it, because it's on the same frequencies as your signal.
+
+# narrow | Narrowband noise
+[show a1,s1,h; pt h] So the flat white noise goes through the filter.
+[show f1; pt f1] The density at the output is the density at the input, times the magnitude of H squared. Squared, because we talk about power.
+[show a2,s2; pt s2] What's left is two blocks, at plus and minus {f c|f_c}. Each is two W wide and {n naught over two|n₀/2} high.
+[pt off; show ink1; pause 2] Quick, what's the noise power? Add the areas.
+[show ink2] Two blocks, times two W, times {n naught over two|n₀/2}. That's {two W n naught|2W·n₀}.
+
+# iq | Noise as a modulated signal
+[show ax,w; pt w] Here's what this narrowband noise looks like in time. Does it remind you of something? It looks like a carrier, with an envelope that wanders up and down.
+[show f1; pt f1] So we write it like one. {n I|n_I} times a cosine, minus {n Q|n_Q} times a sine. In phase, and quadrature.
+[show n1; pt n1] {n I|n_I} and {n Q|n_Q} are slow, low pass noises.
+[pt off; show ink1] If you want to {/ɛkstɹˈækt/|extract} them, you already know the machine. Multiply by two cosine, or by minus two sine, and low pass filter. It's the coherent detector from part two, with its two channels.
+
+# iqpsd | How strong are the two parts?
+[show f1; pt f1] What's the density of {n I|n_I}? Shift the block from plus {f c|f_c} down to zero, shift the other block up to zero, and add.
+[show a1,b1,b2; pt b1] Here are the two blocks.
+[show a2,b3; pt b3] They land on top of each other. So the height is {n naught over two|n₀/2} plus {n naught over two|n₀/2}, which is {n naught|n₀}. And it goes from minus W to W.
+[pt off; show f2; pt f2] The power of {n I|n_I} is then two W times {n naught|n₀}. And the same for {n Q|n_Q}.
+[pt off; show ink1] Does it surprise you that each one has the same power as the complete noise? The cosine and the sine each cut the power in half. Half plus half, and the total is right.
+
+# snr | Signal to noise ratio
+[show f1; pt f1] Now we can define our score. The signal to noise ratio. Average power of the signal, over average power of the noise.
+[show f2; pt f2] And to compare receivers, we use the figure of merit. The ratio at the output, divided by the ratio at the input.
+[pt off; show ink1] But watch the definition of the input. For the noise, we take the power in the message bandwidth, W, and not in the transmission bandwidth. So it's always W times {n naught|n₀}, for every modulation.
+[show ink2] That's a trick to be fair. Everybody gets the same signal power, and is compared with the same noise. It's as if you had sent the message directly in baseband. So a figure of merit of one means, as good as baseband.
+
+# dsb | DSB-SC: the input
+[show in,sum,nz,b1,b2,b3,out,lo] First player. Double sideband, with the coherent receiver.
+[show f1; pt f1] The signal is C times {/ˈeɪ/ c|A_c}, times m, times the cosine. C is just a scale factor for everything that the channel did.
+[show f2; pt f2] Its power. The cosine gives a half, the message gives {P m|P_m}. So C squared, {/ˈeɪ/ c|A_c} squared, {P m|P_m}, over two.
+[show f3; pt f3] Divide by the noise in the message bandwidth, W {n naught|n₀}. And that's the signal to noise ratio at the input.
+
+# dsb2 | DSB-SC: the output
+[show f1; pt f1] After the filter, x is the signal plus the narrowband noise. Write the noise with its two parts.
+[show f2; pt f2] Now multiply by the cosine, and low pass filter. Cosine squared leaves one half. And sine times cosine leaves nothing, so {n Q|n_Q} is gone. The coherent receiver doesn't even see it.
+[show f3; pt f3] The signal power is one quarter of {C /ˈeɪ/ c|C A_c} squared, times {P m|P_m}.
+[show f4; pt f4] And the noise power is one quarter of two W {n naught|n₀}.
+[show f5; pt f5] The quarters cancel. And the output ratio is C squared {/ˈeɪ/ c|A_c} squared {P m|P_m}, over two W {n naught|n₀}.
+[show f6; pt f6] The same as the input. The figure of merit is one.
+[pt off; show ink1] So we pay no penalty at all. The two sidebands cost us twice the bandwidth, and twice the noise. But the two halves of the signal add in phase, and the noise doesn't. It all balances.
+
+# num | How weak can the signal be?
+[show q; pt q] Let's feel the numbers. This example is mine. Thermal noise at room temperature has an {n naught|n₀} of about four times ten to the minus twenty one watts per hertz.
+[show q2; pt q2] We want a five kilohertz audio channel, with a signal to noise ratio of thirty decibels. That's a factor of one thousand. How much power must arrive, with double sideband? Try it first.
+[pt off; pause 3] Remember that the figure of merit is one.
+[show a1; pt a1] The noise. Four times ten to the minus twenty one, times five thousand. That's two times ten to the minus seventeen watts.
+[show a2; pt a2] Times one thousand. Two times ten to the minus fourteen watts. Twenty femtowatts.
+[pt off; show ink1] That's a ridiculously small number, and it's enough for good audio. In reality, the receiver adds its own noise, and at these low frequencies the antenna picks up much more. So you need a good margin.
+
+# am | AM: the input
+[show in,sum,nz,b1,b2,out] Second player. Conventional {/ˈeɪ/ M|AM}, and the envelope detector.
+[show f1; pt f1] The signal is {/ˈeɪ/ c|A_c}, times one plus {k /ˈeɪ/ m|k_a m}, times the cosine.
+[show f2; pt f2] Its power has two parts. The carrier, that's the one. And the sidebands, {k /ˈeɪ/|k_a} squared {P m|P_m}.
+[show f3; pt f3] Divide by W {n naught|n₀} again, and we have the input ratio.
+[pt off; show ink1] Do you see the trap? The carrier counts as signal power. The transmitter paid for it. But it won't give us any message at the output.
+
+# phasor | What the envelope detector sees
+[show f1; pt f1] After the filter. The in phase part is the {/ˈeɪ/ M|AM} signal plus {n I|n_I}. The quadrature part is only {n Q|n_Q}.
+[show ax,v1; pt v1] Draw it as an arrow. The long one is the signal.
+[show v2; pt v2] {n I|n_I} makes it a bit longer or shorter.
+[show v3; pt v3] And {n Q|n_Q} pushes it sideways.
+[show v4; pt v4] The envelope is the length of the resulting arrow. The square root of the two squares.
+[pt off; show ink1] Now, if the signal is much larger than the noise, look at the triangle. The sideways push hardly changes the length at all. So the envelope is about {/ˈeɪ/ c|A_c}, times one plus {k /ˈeɪ/ m|k_a m}, plus {n I|n_I}.
+[show f2; pt f2] The square root and the squares are gone, and we have signal plus noise. Much nicer.
+
+# amout | AM: the output
+[show f1; pt f1] Remove the constant with a capacitor. What's left is {/ˈeɪ/ c k /ˈeɪ/ m|A_c k_a m}, plus {n I|n_I}.
+[show f2; pt f2] Signal power, {/ˈeɪ/ c|A_c} squared, {k /ˈeɪ/|k_a} squared, {P m|P_m}. Noise power, two W {n naught|n₀}.
+[show f3; pt f3] Divide by the input ratio. The noise cancels, the {/ˈeɪ/ c|A_c} cancels, and here is the figure of merit. {k /ˈeɪ/|k_a} squared {P m|P_m}, over one plus {k /ˈeɪ/|k_a} squared {P m|P_m}.
+[pt off; show ink1; pause 2] Look at it closely. Have you seen this before?
+[show ink2] It's the power efficiency from part one. The sideband power, over the total power. The envelope detector itself is fine. We lose because most of the power was in the carrier.
+
+# tone | AM with a single tone
+[show f1; pt f1] For a single tone, {k /ˈeɪ/|k_a} squared {P m|P_m} is mu squared over two. So the figure of merit is mu squared, over two plus mu squared.
+[show ax,c; pt c] Here's the curve.
+[show d1; pt d1] At a modulation index of one half, it's one ninth.
+[show d2; pt d2] And at mu equal to one, the best possible case, it's one third.
+[show d3; pt d3] Double sideband is up here, at one.
+[pt off; show ink1] One third is minus four point eight decibels. So for the same quality, the {/ˈeɪ/ M|AM} transmitter needs at least three times more power. In our example, sixty femtowatts instead of twenty.
+
+# thr | The threshold effect
+[show ax1,w1,e1; pt w1] One more warning. We assumed that the noise is small. Here the carrier is well above the noise, and the envelope follows the message nicely.
+[show ax2,w2,e2; pt w2] And here I made the noise ten times stronger. The envelope isn't signal plus noise any more. Signal and noise get multiplied and mixed, and you can't separate them.
+[pt off; show ink1] That's called the threshold effect. Above the threshold, a bit more noise makes it a bit worse. Below it, the message is suddenly gone. The coherent receiver doesn't do that. It just gets slowly worse.
+[show ink2] That part isn't on your slides, but it's hidden in the little approximately equal sign.
+
+# compare | The comparison
+[show h,r1] So let's compare. Double sideband has a figure of merit of one. And conventional {/ˈeɪ/ M|AM}, at most one third for a tone.
+[show r2] The receiver. Coherent, with a local oscillator that has to be locked. Against a diode, a resistor and a capacitor.
+[show r3] With a lot of noise, one degrades slowly. The other one has a threshold.
+[show ink1] So we're back at the same trade. A broadcaster pays for the power once, and a million listeners get a cheap radio. For a battery powered transmitter, you'd choose differently.
+
+# recap | Recap
+[show r1] To wrap up. Noise power is the area under the power spectral density.
+[show r2] Narrowband noise has an in phase and a quadrature part, each with the same power as the whole.
+[show r3] The figure of merit is output ratio over input ratio. One, for coherent double sideband.
+[show r4] And for {/ˈeɪ/ M|AM}, it's equal to the power efficiency. One third at best, for a tone.
+[show nx] That closes chapter three. In the next chapter, we stop touching the amplitude, and put the message into the angle of the carrier. And there, you'll see a figure of merit that's bigger than one.
+[show ink1,ul] For practice. An {/ˈeɪ/ M|AM} system has a modulation index of zero point five, with one tone. How many decibels is it behind double sideband? You should get nine point five. See you next time.

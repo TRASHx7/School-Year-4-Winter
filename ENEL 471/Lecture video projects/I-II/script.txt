@@ -1,0 +1,165 @@
+# title | Welcome
+[show kicker,big] Welcome back to {E N E L, four seventy one|ENEL 471}. Last time we built one link. One source, one transmitter, one channel, one receiver, one sink.
+[show sub] Today is part two of chapter one, and we go from one link to many. This is communication networks.
+[show note] It follows Professor Mohamed {/hɛlˈaʊiz/|Helaoui's} slides, and I am a computer generated voice, so if something sounds odd, trust the slides and not my accent.
+
+# plan | Plan
+[show p1; pt p1] Three questions for today. First, what is a network, and what shapes and sizes does it come in?
+[show p2; pt p2] Second, how does a message find its way through it? That is switching, and there are two very different philosophies.
+[show p3; pt p3] Third, how do machines built by different companies manage to understand each other? That is protocols, and it leads to the famous layered model.
+[pt off; show ink1] At the end there are eight practice questions. I will give you time to try each group before I answer.
+
+# netdef | Definition of a network
+[show def] A network is a set of several nodes, interconnected by transmission links. That is the whole definition, but let's draw it.
+[show nodes; pt nodes] The nodes are the users, the transmitters, and the receivers. Your laptop is a node. So is the access point on the ceiling.
+[show links; pt links] A transmission link is a channel that lets two or more nodes exchange information. So every line here is one of those complete systems we drew in part one.
+[show rules; pt rules] Now, if everybody talks at the same time, nobody understands anything. So the exchange is governed by a set of rules, and we call those rules communication protocols.
+[show r1,r2; pt off] Protocols give us two things. Effective sharing of the channel between users, and interoperability, meaning that different networks can work together.
+
+# topo | Network topologies
+[show t0] How should we wire the nodes together? Let's take the same small group of nodes and connect them in four ways. This is called the topology.
+[show bus,lbus; pt lbus] The bus. One shared line, and everybody hangs on it. It's cheap, but only one node can talk at a time, and if the line is cut, the network is in trouble.
+[show ring,lring; pt lring] The token ring. Each node talks only to its two neighbours, and a small message called the token goes around. You may transmit only while you hold the token. It's like a talking stick in a meeting.
+[show star,lstar; pt lstar] The star. Everybody connects to one central node. Your home Wi-Fi looks like this. One broken link hurts one user only, but if the centre fails, everybody is offline.
+[show mesh,lmesh; pt lmesh] And the mesh. Every node connects to every other node. It is the most reliable, because there is always another path.
+[pt off; show ink1] So why don't we always use a mesh? Count the links. With n nodes you need n times n minus one, over two. Five nodes need ten links. One hundred nodes need four thousand, nine hundred and fifty.
+[show ink2] There is no best topology. There is a trade between cost and reliability, and that trade will follow us through the whole lecture.
+
+# types | WAN, LAN and PAN
+[show c1,h1; pt h1] We also classify networks by how far they reach. The smallest is the personal area network, or {pan|PAN}. One room, about ten metres, and typically one user. Your phone and your wireless earbuds are a {pan|PAN}.
+[show c2,h2; pt h2] Next, the local area network, or {lan|LAN}. One building, or a cluster of buildings. It connects a variety of devices, and it often has a gateway to reach the world outside.
+[show c3,h3; pt h3] And the wide area network, or {wan|WAN}. It covers a large geographical area, and it is typically made of many interconnected switching nodes.
+[pt off; show ink1] Notice how they nest. Your earbuds talk to your phone, your phone talks to the campus network, and the campus network talks to the internet. Three scales, all in use, in one phone call.
+
+# switch | Switching networks
+[show net] Now let's look inside a wide area network. The numbered boxes in the middle are switching nodes, and the letters outside are the stations, meaning computers and servers.
+[show s1; pt n4] The switching nodes don't care about the content of your message. Their only job is to move it from one link to the next, until it arrives.
+[show q; pt sA] So here is our problem. Station {/ˈeɪ/|A} wants to send something to station E. There is no direct wire between them. How do we get there?
+[pt off; show two] There are two principal answers. Circuit switching and packet switching. Let's take them one at a time, on this same network.
+
+# circuit | Circuit switching
+[show net,c0] Circuit switching says, before you send anything, reserve a path. A dedicated path, a connected sequence of links, from one end to the other.
+[show path; pt n5] Here it goes from {/ˈeɪ/|A} to node four, then five, then six, then E. While this circuit exists, those links are reserved for this conversation. In practice, a reserved share of each link.
+[show ph1; pt ph1] It works in three phases. First, circuit establishment. The network finds a path and reserves it.
+[show ph2; pt ph2] Then information transfer. The data flows, with nothing to decide along the way.
+[show ph3; pt ph3] And finally circuit disconnect. Everything is released for the next user.
+[pt off; show ex] The classic example is the telephone network. Dial, talk, hang up. Those are exactly the three phases.
+[show ink1] But think about a real phone call. While you listen, you are silent, and your half of the circuit carries nothing. It's still reserved, though. It's like renting a whole highway lane for one car. That is why circuit switching can be rather inefficient.
+
+# packet | Packet switching
+[show net,c0] Packet switching makes the opposite choice. Reserve nothing. Cut the data into small pieces, called packets, and send them one after the other.
+[show pr; pt n4] Each packet goes first to the node that the sender is attached to. For {/ˈeɪ/|A}, that is node four. The node does three things. It stores the packet briefly, it decides the next node on the route, and it transmits when the link is free.
+[show s1,s2,s3; pt s1] Store, route, forward. People call this store and forward, and every node along the way repeats it.
+[show pg; pt n7] Now look, the second packet may take a different route, here through node seven. Maybe the link to node five was busy.
+[show py; pt n2] And a third one may travel through one and two. They are independent, like cars going to the same city on different roads.
+[pt off; show ink1] What is the price? Delay, because every node stores and thinks. And packets may arrive out of order, so somebody has to sort them at the end. Remember that, because we'll meet that somebody soon.
+
+# compare | Circuit or packet?
+[show h1,h2] Let's put them side by side, because this comparison is a favourite exam question.
+[show r1] The path. Circuit switching has a dedicated one. In packet switching the links are shared, and each packet can be routed on its own.
+[show r2] Set up. A circuit needs to be established first. A packet network lets you send right away.
+[show r3] Idle time. In a circuit, silence is wasted. In a packet network, somebody else's packets fill the gap.
+[show r4] Delay. After set up, a circuit has a constant delay. In a packet network, the delay is larger, and it varies with the traffic.
+[show ink1; pause 3] So which one would you choose for a web page, where you click, read for a minute, and click again? Think about it.
+[show ink2] Packets, clearly. The traffic comes in bursts, and most of the time you are reading and not sending. That is why the internet is a packet network.
+
+# deploy | Deploying a network
+[show goal] Suppose you have to design a network. The objective is simple, transfer information between nodes. You choose the topology, the type, and the switching technique to suit the application.
+[show c1; pt c1] And you are judged on three criteria. Reliability. Does the information arrive correctly?
+[show c2; pt c2] Cost effectiveness. You share resources whenever you can. That is the reason we don't wire everybody to everybody.
+[show c3; pt c3] And quality of service, which has three numbers of its own.
+[show q1; pt q1] Data rate is the quantity of information that you transmit per unit of time.
+[show q2; pt q2] Latency is the time between transmission and reception. Please don't mix up those two. A truck full of hard drives has an enormous data rate, and a terrible latency.
+[show q3; pt q3] And error rate. Your slides count the wrong units, bits, frames or packets, per unit of time. You will more often see it as a ratio, the wrong bits divided by the total bits. That is the bit error rate.
+[pt off; show ink1] Different applications care about different numbers. A video call suffers with latency. A file download does not care about latency, but it cannot accept a single wrong bit.
+
+# proto | Protocols
+[show a,b] So all these machines need to agree. What does a protocol actually contain? Let's borrow one that you already know, a phone call between two people.
+[show m1] Hello?
+[show m2] Hi, this is Sam. Is this a good time?
+[show m3; pause .5] Yes, go ahead.
+[show d1; pt d1] Nobody taught you these as rules, but look. There is a format. A greeting first, then your name.
+[show d2; pt d2] There is a meaning. Hello means, the line works and I'm listening.
+[show d3; pt d3] And there is a procedure. You don't start talking before the other person answers.
+[pt off; show def] That's the definition. A protocol specifies the message format, the meanings, and the procedures, and both the sender and the receiver must comply with it.
+
+# std | Standards
+[show w1; pt w1] If every company wrote its own protocol, you would have to buy your phone, your router and your laptop from the same vendor. Standards solve this. Equipment from different vendors can work together.
+[show w2; pt w2] And that speeds up the growth of the whole industry, because a small company can build one piece, and trust that it fits.
+[pt off; show o1,o2,o3] Who writes them? Your slides list {I S O|ISO} for general standards, the {I T U|ITU} for telecommunications, and the {I triple E|IEEE}, which gave us eight oh two dot eleven, better known as Wi-Fi.
+[show o4,o5] Then there are the national regulators. The {F C C|FCC} in the United States, and Industry Canada here. By the way, that department is now called {I S E D|ISED}, Innovation, Science and Economic Development Canada.
+[show ink1] The regulators are a bit different from the others. They decide who may use which frequency, and with how much power.
+
+# osi | The OSI model
+[show s1] Now, one single protocol that handles everything, from voltages to web pages, would be a monster. So {I S O|ISO} organized the network functions in layers. This is the open system interconnection model, or {O S I|OSI}. Seven layers.
+[show n1; pt n1] The numbering starts at the bottom. Physical is layer one, and application is layer seven. Students get this upside down all the time.
+[show s2; pt off] The machine at the other end has the same stack.
+[show peer; pt peer] Each layer talks, logically, with the same layer on the other side. That is called a peer protocol. Notice the dashed line. It is a conversation, but it is not a wire.
+[show med; pt med] The only real connection is at the bottom, through the physical medium. So your data goes down one stack, across, and up the other one.
+[pt off; show ink1] Why bother? Because the layers can be designed independently. When you change from cable to Wi-Fi, you replace the bottom, and your web browser never notices.
+
+# low | Layers 1 to 4
+[show l1; hl l1; show f1] Let's meet them from the bottom up. The physical layer delivers bits. It has no idea what they mean. Voltages, light, radio waves, that is its world.
+[show l2; hl l2; show f2] The data link layer delivers packets between nodes that share the same physical link. One hop, not more.
+[show l3; hl l3; show f3] The network layer guides packets from the source to the destination, across many links. This is where addressing and routing {/lˈɪv/|live}.
+[show l4; hl l4; show f4] And the transport layer supervises the transmission from end to end. If a packet is wrong or missing, this layer may arrange for a retransmission. Remember that somebody who has to sort the packets? Here it is.
+[hl; show ink1] One way to keep two, three and four apart. Link is one hop. Network is the whole route. Transport is only the two ends.
+
+# high | Layers 5 to 7
+[show l5; hl l5; show f5] Going up. The session layer sets up and supervises connections between end systems, using the services of the transport layer below it.
+[show l6; hl l6; show f6] The presentation layer takes care of compression, security, and format conversion. If two machines represent the same information differently, this is the translator.
+[show l7; hl l7; show f7] And the application layer implements the services that you actually use. File transfer, directory services, a virtual terminal.
+[hl; show ink1; show ink2] If you want a way to memorize the order, from one to seven, here is an old one. Please do not throw sausage pizza away.
+
+# stack | Intermediate nodes
+[show ends] Here is a detail that people miss. Device {/ˈeɪ/|A} talks to device E through two intermediate nodes. The end devices have all seven layers.
+[show mid; pt mid] But the nodes in the middle only have the bottom three. Physical, link, network. Why would they need more? They only move packets. They never open the content.
+[show low; pt low] So for layers one, two and three, the peers are neighbours. The conversation is hop by hop.
+[show up; pt up] And for layers four to seven, the peers are the two end devices. The conversation is end to end, and the network in between is invisible.
+[pt off; show ink1] So if somebody asks you which layers an intermediate router implements, the answer is three. One, two, and three.
+
+# encap | The envelope, again
+[show d0; pt d0] How do two layers talk to each other if there is no wire between them? They write notes on the envelope. You start with application data at the top.
+[show d1; pt d1] The transport layer adds its own header in front. Then it hands the whole thing down.
+[show d2; pt d2] The network layer adds a header with the source and destination addresses.
+[show d3; pt d3] The link layer adds a header, and usually a trailer at the end that is used to check for errors.
+[show d4; pt off] And the physical layer sends all of it as bits. At the other end, each layer removes the header that its peer wrote, and passes the rest up.
+[show ink1] This is the same envelope that we saw in part one. Now you know that it's really an envelope, inside an envelope, inside an envelope. This picture is my addition to the slides, but I think it makes the layers click.
+
+# tcpip | TCP/IP
+[show s] {O S I|OSI} is the reference model. What the internet actually runs is called {T C P, I P|TCP/IP}, and it has five layers. Session and presentation are gone. Their jobs moved into the application.
+[show a1; pt a1] At the top, the application layer. File transfer uses {F T P|FTP}, email uses {S M T P|SMTP}, and the web uses {H T T P|HTTP}.
+[show a2; pt a2] Transport has two main choices, {T C P|TCP} and {U D P|UDP}. {T C P|TCP} checks that everything arrives, in order, and resends if needed. {U D P|UDP} just sends and hopes. It is faster, so live audio and video often prefer it.
+[show a3; pt a3] The network layer is the internet protocol, {I P|IP}, plus the routing protocols. It moves datagrams from source to destination.
+[show a4; pt a4] Link moves data between neighbouring elements.
+[show a5; pt a5] And physical puts bits on the wire, or in the air. Ethernet and Wi-Fi {/lˈɪv/|live} down here. Strictly speaking, both of those standards cover the link layer as well.
+[pt off; show ink1] Small correction for your acronym page. {T C P|TCP} stands for transmission control protocol. The slide says transport, which is a natural slip, because it lives in the transport layer.
+
+# path | A packet's journey
+[show A,B] Let's follow one packet from device {/ˈeɪ/|A} to device B. It passes a switch, and then a router.
+[show S; pt S] The switch has two layers. It looks at the link address, and that's all.
+[show R; pt R] The router has three. It goes up to the network layer, because it has to choose a route.
+[pt off; show p] So watch the line. Down the whole stack at {/ˈeɪ/|A}. Up to layer two in the switch, and down again. Up to layer three in the router, and down again. Then all the way up at B.
+[show ring1] And this is our territory. In {E N E L, four seventy one|ENEL 471}, we focus on the physical layer. Transmitter, channel, and receiver. Everything above it assumes that somebody has already solved this part. That somebody is you.
+
+# pq1 | Practice questions 1 to 4
+[show q1,q2,q3,q4; pause 5] Practice time. Here are the first four questions from your slides. Pause the video and answer them on paper before I do.
+[show a1; pt a1] Which layer structures a network of many nodes, with addressing, routing and traffic control? The network layer, layer three.
+[show a2; pt a2] Which one manages reliable transfer from host to host? Transport, layer four. The key words are, end to end.
+[show a3; pt a3] The session layer communicates with which other layers? It has two neighbours in its own stack. Transport below it, presentation above it. And logically, it also talks to the session layer on the other machine.
+[show a4; pt a4] Which layers can detect and correct errors? The expected answer is data link and transport. Link checks one hop, transport checks the entire path. In real systems, the physical layer often corrects errors too, with coding.
+
+# pq2 | Practice questions 5 to 8
+[show q1,q2,q3,q4; pause 5] And the last four. Same deal. Pause, and try them first.
+[show a1; pt a1] Which layer selects the best path for the data? That's routing, so it is the network layer again.
+[show a2; pt a2] What devices operate at the data link layer? Switches, as we just saw. Also bridges, and the network interface card in your computer.
+[show a3; pt a3] At which layer do routers operate? Layer three, network.
+[show a4; pt a4] And name a protocol at the transport layer. {T C P|TCP}, or {U D P|UDP}. Either one gets you the mark.
+
+# recap | Recap
+[show r1] Let's wrap up. A network is a set of nodes, connected by links, and governed by protocols.
+[show r2] Circuit switching reserves a path. Packet switching shares the links, which is efficient and flexible, but adds delay.
+[show r3] Protocols fix the format, the meaning and the procedure, and standards make them common to everybody.
+[show r4] {O S I|OSI} has seven layers, {T C P, I P|TCP/IP} has five, and nodes in the middle only need the lowest ones.
+[show nx] That closes chapter one. Next, we start on the physical layer itself, with the most useful tool in this course, the Fourier transform, and then filters.
+[show ink1,ul] Until then, one thing to try. Load any web page, and tell yourself the story of one packet, layer by layer, from your browser to the server. If you can tell that story, you own this chapter. See you next time.
